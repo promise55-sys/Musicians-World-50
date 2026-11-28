@@ -3,6 +3,8 @@
 const byId = (id) => document.getElementById(id);
 const MAX_PROFILE_PHOTO_SIZE = 5 * 1024 * 1024;
 const MAX_PROFILE_PHOTO_UPLOAD_SIZE = 3 * 1024 * 1024;
+const DEFAULT_ADMIN_PUBLIC_NAME = 'Musicians World Admin';
+const DEFAULT_ADMIN_PUBLIC_BIO = "I'm a musician and drummer who enjoys building strong rhythms and collaborating with other artists. Musicians World is a place for musicians to connect, share ideas, and discover opportunities to grow. I'm glad you're here - let's keep making music together.";
 const loginView = byId('loginView');
 const appView = byId('appView');
 const steps = { setup: byId('setupStep'), login: byId('passwordStep'), signup: byId('signupStep'), recovery: byId('recoveryStep') };
@@ -294,6 +296,84 @@ function initializeHeroPromoCarousel() {
 }
 
 initializeHeroPromoCarousel();
+
+function initializeCommunityHeroCarousel() {
+	const carousel = byId('communityHeroCarousel');
+	if (!carousel) return;
+	const slides = [...carousel.querySelectorAll('[data-hero-slide]')];
+	const dots = [...carousel.querySelectorAll('[data-hero-slide-to]')];
+	const counter = byId('heroCarouselCount');
+	const rotationButton = byId('heroCarouselRotation');
+	if (slides.length < 2 || dots.length !== slides.length || !counter || !rotationButton) return;
+
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	let activeIndex = 0;
+	let userPaused = reducedMotion.matches;
+	let pointerInside = false;
+	let focusInside = false;
+	let intersectsViewport = carousel.getClientRects().length > 0;
+	let timer = null;
+
+	const updateSlide = (nextIndex) => {
+		activeIndex = (nextIndex + slides.length) % slides.length;
+		slides.forEach((slide, index) => {
+			const active = index === activeIndex;
+			slide.classList.toggle('is-active', active);
+			slide.setAttribute('aria-hidden', String(!active));
+			slide.inert = !active;
+			dots[index].setAttribute('aria-pressed', String(active));
+		});
+		counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+	};
+
+	const syncRotation = () => {
+		window.clearInterval(timer);
+		const paused = userPaused || pointerInside || focusInside || document.hidden || !intersectsViewport || reducedMotion.matches;
+		rotationButton.hidden = reducedMotion.matches;
+		rotationButton.setAttribute('aria-pressed', String(userPaused));
+		rotationButton.setAttribute('aria-label', userPaused ? 'Play carousel' : 'Pause carousel');
+		rotationButton.textContent = userPaused ? 'Play' : 'Pause';
+		if (!paused) timer = window.setInterval(() => updateSlide(activeIndex + 1), 7000);
+	};
+
+	const show = (index) => {
+		updateSlide(index);
+		syncRotation();
+	};
+
+	byId('heroCarouselPrevious')?.addEventListener('click', () => show(activeIndex - 1));
+	byId('heroCarouselNext')?.addEventListener('click', () => show(activeIndex + 1));
+	dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.heroSlideTo))));
+	rotationButton.addEventListener('click', () => {
+		userPaused = !userPaused;
+		syncRotation();
+	});
+	carousel.addEventListener('pointerenter', () => { pointerInside = true; syncRotation(); });
+	carousel.addEventListener('pointerleave', () => { pointerInside = false; syncRotation(); });
+	carousel.addEventListener('focusin', () => { focusInside = true; syncRotation(); });
+	carousel.addEventListener('focusout', (event) => {
+		if (!carousel.contains(event.relatedTarget)) {
+			focusInside = false;
+			syncRotation();
+		}
+	});
+	document.addEventListener('visibilitychange', syncRotation);
+	reducedMotion.addEventListener?.('change', (event) => {
+		userPaused = event.matches;
+		syncRotation();
+	});
+	if ('IntersectionObserver' in window) {
+		const observer = new IntersectionObserver(([entry]) => {
+			intersectsViewport = entry.isIntersecting;
+			syncRotation();
+		});
+		observer.observe(carousel);
+	}
+	updateSlide(0);
+	syncRotation();
+}
+
+initializeCommunityHeroCarousel();
 
 function initializeWorkspaceHeaderMenu() {
 	const toggle = byId('headerMenuToggle');
@@ -795,6 +875,7 @@ function setSplashPhase(phase) {
 	const progress = byId('splashProgressTrack');
 	const continueButton = byId('splashContinue');
 	const retryButton = byId('splashRetry');
+	const menuSignInButton = byId('splashMenuSignin');
 	const messages = {
 		loading: 'Please wait while we prepare your music community.',
 		ready: 'Thanks for waiting — your music community is ready.',
@@ -815,6 +896,7 @@ function setSplashPhase(phase) {
 		if (icon) icon.textContent = phase === 'loading' ? '♪' : '→';
 	}
 	if (retryButton) retryButton.hidden = phase !== 'error';
+	if (menuSignInButton) menuSignInButton.disabled = phase === 'loading';
 }
 
 async function continueFromWelcome() {
@@ -828,7 +910,7 @@ async function continueFromWelcome() {
 			signingKey = null;
 			await loadState();
 			setStep(initialSetupRequired ? 'setup' : 'login');
-			splash.hidden = true;
+			await dismissWelcome();
 			if (!initialSetupRequired) {
 				showMessage('loginMessage', 'You have been signed out. Sign in or create an account to continue.', true);
 				requestAnimationFrame(() => byId('username')?.focus());
@@ -840,7 +922,7 @@ async function continueFromWelcome() {
 		}
 		return;
 	}
-	splash.hidden = true;
+	await dismissWelcome();
 	if (!loginView) return;
 	if (initialSetupRequired) {
 		setStep('setup');
@@ -850,6 +932,55 @@ async function continueFromWelcome() {
 	setStep('login');
 	requestAnimationFrame(() => byId('username')?.focus());
 }
+
+function dismissWelcome() {
+	const splash = byId('welcomeSplash');
+	if (!splash) return Promise.resolve();
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		splash.hidden = true;
+		return Promise.resolve();
+	}
+	splash.classList.add('is-exiting');
+	return new Promise((resolve) => {
+		const finish = (event) => {
+			if (event && (event.target !== splash || event.animationName !== 'splash-exit')) return;
+			window.clearTimeout(timeout);
+			splash.hidden = true;
+			splash.classList.remove('is-exiting');
+			resolve();
+		};
+		const timeout = window.setTimeout(() => finish(), 450);
+		splash.addEventListener('animationend', finish, { once: true });
+	});
+}
+
+function initializeWelcomeMenu() {
+	const menu = byId('splashMenu');
+	const toggle = byId('splashMenuToggle');
+	if (!menu || !toggle) return;
+
+	const close = () => {
+		menu.classList.remove('menu-open');
+		toggle.setAttribute('aria-expanded', 'false');
+	};
+	toggle.addEventListener('click', () => {
+		const expanded = toggle.getAttribute('aria-expanded') === 'true';
+		menu.classList.toggle('menu-open', !expanded);
+		toggle.setAttribute('aria-expanded', String(!expanded));
+	});
+	menu.querySelectorAll('.splash-menu-links a').forEach((link) => link.addEventListener('click', close));
+	byId('splashMenuSignin')?.addEventListener('click', () => {
+		close();
+		void continueFromWelcome();
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+		close();
+		toggle.focus();
+	});
+}
+
+initializeWelcomeMenu();
 
 byId('showAccountOptionsButton')?.addEventListener('click', () => {
 	const dialog = byId('accountOptionsDialog');
@@ -1358,8 +1489,10 @@ function renderProfileAvatar() {
 function renderAdminProfile() {
 	if (communityData.user?.role !== 'admin') return;
 	const profile = communityData.profile || {};
+	const publicName = byId('adminPublicDisplayName');
+	if (publicName && document.activeElement !== publicName) publicName.value = String(profile.public_name || '').trim() || DEFAULT_ADMIN_PUBLIC_NAME;
 	const bio = byId('adminProfileBio');
-	if (bio && document.activeElement !== bio) bio.value = profile.bio || '';
+	if (bio && document.activeElement !== bio) bio.value = profile.bio || DEFAULT_ADMIN_PUBLIC_BIO;
 	const preview = byId('adminProfilePreview');
 	if (preview) {
 		preview.replaceChildren();
@@ -1385,7 +1518,7 @@ function renderAdminPublicProfile() {
 
 	const name = profile.name || 'Musicians World admin';
 	byId('adminPublicName').textContent = name;
-	byId('adminPublicBio').textContent = profile.bio || 'The administrator has not shared a public introduction yet.';
+	byId('adminPublicBio').textContent = profile.bio || DEFAULT_ADMIN_PUBLIC_BIO;
 	const avatar = byId('adminPublicAvatar');
 	avatar.replaceChildren();
 	avatar.textContent = initials(name) || 'MW';
@@ -2340,13 +2473,18 @@ if (appView) {
 	}
 	const savedTheme = localStorage.getItem('mw-theme') || 'dark';
 	appView.classList.toggle('theme-dark', savedTheme === 'dark');
-	byId('themeToggle').setAttribute('aria-pressed', String(savedTheme === 'dark'));
-	byId('themeToggle').querySelector('span').textContent = savedTheme === 'dark' ? 'Light mode' : 'Dark mode';
-	byId('themeToggle')?.addEventListener('click', () => {
+	const themeToggle = byId('themeToggle');
+	const updateThemeToggle = (isDark) => {
+		themeToggle.setAttribute('aria-pressed', String(isDark));
+		themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+		themeToggle.querySelector('.theme-toggle-label').textContent = isDark ? 'Light mode' : 'Dark mode';
+		themeToggle.querySelector('.theme-toggle-icon').textContent = isDark ? '☼' : '☾';
+	};
+	updateThemeToggle(savedTheme === 'dark');
+	themeToggle?.addEventListener('click', () => {
 		const enabled = appView.classList.toggle('theme-dark');
 		localStorage.setItem('mw-theme', enabled ? 'dark' : 'light');
-		byId('themeToggle').setAttribute('aria-pressed', String(enabled));
-		byId('themeToggle').querySelector('span').textContent = enabled ? 'Light mode' : 'Dark mode';
+		updateThemeToggle(enabled);
 	});
 }
 
@@ -2562,6 +2700,7 @@ byId('adminProfileForm')?.addEventListener('submit', async (event) => {
 			avatarPreset: profile.avatar_preset || 'guitar',
 			instruments: profile.instruments || '',
 			genres: profile.genres || '',
+			publicName: byId('adminPublicDisplayName').value.trim(),
 			bio: byId('adminProfileBio').value.trim(),
 			contactEmail: profile.contact_email || '',
 			language: profile.language || 'en',

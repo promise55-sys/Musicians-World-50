@@ -4,6 +4,8 @@ A responsive, music-first community with a Node.js API. Signed-in musicians can 
 
 The public community guide is available at `/info.html` and includes About, How it works, Opportunities, Community guidelines, Privacy, and searchable Help/FAQ pages. It can be opened before signing in, and its feature links take members to the matching community area after sign-in.
 
+The welcome screen has a responsive menu for the public guide and sign-in, plus an animated musical introduction. The community home has a three-slide hero carousel for community connections, opportunities, and featured music. Carousel controls include previous/next, direct slide selection, and pause; it pauses while hovered or focused and respects reduced-motion settings.
+
 Members can enable optional authenticator-based two-step verification in Account settings. Sign-in then requires the password and a current six-digit TOTP code. The app accepts standard authenticator apps; setup shows the secret and an `otpauth://` link, and codes are checked for expiration and replay. Authenticator secrets are encrypted in the database using a key derived from `AUTH_PEPPER`, so keep that pepper stable.
 
 Admins can restore deleted accounts from the Deleted accounts archive without setting a password. Restored accounts retain their archived password, and users can optionally change it in Account settings. Accounts deleted before credential archiving was added may not have a recoverable password in the archive.
@@ -164,9 +166,9 @@ If the previous PHP app used `AUTH_DATA_DIR` or `AUTH_PEPPER`, keep those same v
 
 - Users sign in with username or email and password.
 - Viewer sign-up becomes available after initial admin setup.
-- Admins get the team dashboard, where they can review requests, view the account directory, create accounts, remove other accounts, and edit their public profile picture and short bio. The account overview reports viewer, artist, and seller totals, recent registrations, and members active in the last seven days; admins can open a read-only profile and activity snapshot for each member. The final admin and the currently signed-in account cannot be removed.
+- Admins get the team dashboard, where they can review requests, view the account directory, create accounts, remove other accounts, and edit their public display name, profile picture, and short bio. The account overview reports viewer, artist, and seller totals, recent registrations, and members active in the last seven days; admins can open a read-only profile and activity snapshot for each member. The final admin and the currently signed-in account cannot be removed.
 - Staff and members get a personal dashboard and cannot view the account directory or admin controls. Members can choose Viewer or a musician type (singer, instrumentalist, or seller) in their profile to get a tailored dashboard; both types can participate in community features.
-- The signed-in community includes an About admin page. It shows only the approved administrator's display name, optional introduction, and optional profile photo; account email, sign-in history, location, and other private account data are not included. The admin manages the introduction and photo from Account details.
+- The signed-in community includes an About admin page. Community posts, messages, profiles, and listings use the approved administrator's chosen public display name; the account's full name, email, sign-in history, location, and other private account data are not shown to members. The default public name is "Musicians World Admin"; admins can choose a stage name, alias, or community name. The starter introduction describes the admin as a musician and drummer and can be edited from Account details.
 - All signed-in members can update their own email address.
 - Signed-in members can sign statements with ECDSA P-256/SHA-256. Public keys are stored with the account. Private signing keys remain in browser IndexedDB and are not part of database migration or backup.
 

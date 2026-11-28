@@ -7,21 +7,22 @@
 	<meta name="description" content="Musicians World: a global community for musicians to find gigs, share ideas, and listen together.">
 	<title>Musicians World | Community</title>
 	<link rel="icon" type="image/svg+xml" href="/assets/musicians-world-profile.svg">
-	<link rel="stylesheet" href="style.css?v=34">
+	<link rel="stylesheet" href="style.css?v=38">
 	<script src="translations.js?v=9" defer></script>
-	<script src="app.js?v=42" defer></script>
+	<script src="app.js?v=47" defer></script>
 </head>
 <body>
 	<main class="workspace" id="appView" hidden>
 	<header class="workspace-header">
 			<a class="workspace-brand" href="#world" aria-label="Musicians World dashboard"><span class="brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><div><h1>Musicians World</h1><p id="welcomeText">Global musician community</p></div></a>
+		<button class="text-button theme-toggle header-theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Light mode</span></button>
 			<button class="header-menu-toggle" id="headerMenuToggle" type="button" aria-controls="workspaceHeaderTools" aria-expanded="false" hidden>Menu</button>
 			<div class="workspace-header-tools" id="workspaceHeaderTools">
 				<section class="world-status" id="world" aria-label="Your local date and weather">
 					<div class="world-date-card"><span class="status-icon" aria-hidden="true">◷</span><div><strong id="worldDate">Your local date</strong><span id="worldClock">--:--</span><small id="worldTimeZone">Local time</small><small id="worldCountry" role="status">Country: waiting for location permission</small><small id="seasonStatus" class="season-status" role="status" aria-live="polite">Current season</small></div></div>
 					<div class="weather-card"><span class="weather-symbol" id="weatherSymbol" aria-hidden="true">☁</span><div class="weather-reading"><strong id="weatherTemperature">—°</strong><span id="weatherDescription">Local weather</span><small id="weatherPlace">Location not set</small></div><button class="weather-location-button" id="weatherLocationButton" type="button">Use my location</button><p class="weather-message" id="weatherMessage" role="status"></p><details class="weather-search"><summary>Choose a place</summary><form id="weatherSearchForm"><input id="weatherPlaceSearch" name="place" maxlength="100" placeholder="Search city or country" aria-label="Search a city or country" required><button type="submit">Show weather</button></form></details><a class="weather-attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a></div>
 				</section>
-				<div class="session-actions"><span class="role-badge" id="roleBadge"></span><label class="header-language"><span class="sr-only">Page language</span><select id="headerLanguage" aria-label="Choose page language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="pt">PT</option><option value="sw">SW</option></select></label><button class="text-button theme-toggle" id="themeToggle" type="button" aria-pressed="false">◐ <span>Dark mode</span></button><button class="text-button" id="accountNavButton" type="button" data-scroll-target="accountServices">Account</button><a class="text-button" href="/dashboard.html">Creator dashboard</a><button class="text-button admin-nav-button" id="adminNavButton" type="button" data-scroll-target="adminDashboard" hidden>Admin tools</button><a class="text-button" href="/info.html#help">Help &amp; guide</a><a class="text-button" id="worldOpenLink" href="/world.html" target="_blank" rel="noopener noreferrer">Open Musicians World ↗</a><button class="text-button" id="logoutButton" type="button">Sign out</button></div>
+				<div class="session-actions"><span class="role-badge" id="roleBadge"></span><label class="header-language"><span class="sr-only">Page language</span><select id="headerLanguage" aria-label="Choose page language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="pt">PT</option><option value="sw">SW</option></select></label><button class="text-button" id="accountNavButton" type="button" data-scroll-target="accountServices">Account</button><a class="text-button" href="/dashboard.html">Creator dashboard</a><button class="text-button admin-nav-button" id="adminNavButton" type="button" data-scroll-target="adminDashboard" hidden>Admin tools</button><a class="text-button" href="/info.html#help">Help &amp; guide</a><a class="text-button" id="worldOpenLink" href="/world.html" target="_blank" rel="noopener noreferrer">Open Musicians World ↗</a><button class="text-button" id="logoutButton" type="button">Sign out</button></div>
 			</div>
 		</header>
 		<div class="content">
@@ -32,33 +33,46 @@
 				<button class="workspace-tab admin-workspace-tab" id="adminAccountsTab" type="button" role="tab" aria-selected="false" aria-controls="adminDashboard" data-dashboard-tab="adminDashboard" hidden><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg><span>Account details</span></button>
 			</nav>
 			<section class="community" id="community" role="tabpanel" aria-labelledby="communityDashboardTab" aria-label="Musicians World community">
-				<header class="community-hero">
-					<div class="community-hero-content">
-						<div class="community-hero-copy">
-							<p class="eyebrow">A world of music, together</p>
-							<h2 class="hero-headline"><span>Find your people.</span><span class="hero-headline-accent">Make your sound.</span></h2>
-							<p>Meet musicians across borders, share ideas, and discover opportunities to play together.</p>
-							<div class="hero-actions">
-								<button class="hero-button hero-button-primary" type="button" data-open-community-tab="chat">Meet the community <span aria-hidden="true">→</span></button>
-								<button class="hero-button hero-button-secondary" type="button" data-open-community-tab="gigs">Explore opportunities</button>
+				<header class="community-hero" id="communityHeroCarousel" role="region" aria-roledescription="carousel" aria-label="Community highlights">
+					<div class="hero-carousel-track">
+						<article class="hero-slide is-active" data-hero-slide role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="false">
+							<div class="hero-slide-copy">
+								<p class="eyebrow">Musicians World · community</p>
+								<h2>Find your people.<span>Make your sound.</span></h2>
+								<p>Meet musicians across borders, share ideas, and find people to create with.</p>
+								<div class="hero-actions"><button class="hero-button hero-button-primary" type="button" data-open-community-tab="chat">Meet the community <span aria-hidden="true">→</span></button><button class="hero-button hero-button-secondary" type="button" data-open-community-tab="musicians">Discover musicians</button></div>
+								<small class="role-description" id="roleDescription">Your member workspace</small>
 							</div>
-							<small class="role-description" id="roleDescription">Your member workspace</small>
-						</div>
-						<div class="hero-visual">
-							<div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-							<div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
-							<div class="hero-vinyl" aria-hidden="true"><span class="hero-vinyl-label">MW</span></div>
-							<div class="hero-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-							<div class="hero-release-card">
-								<span class="hero-release-art" aria-hidden="true">♫</span>
-								<span class="hero-release-copy"><small>FEATURED RELEASE</small><strong>W'asem</strong><span>Jubilare</span></span>
-								<a class="hero-release-arrow" href="https://music.apple.com/us/album/wasem-feat-kweku-teye-and-enuonyam-akuffo-tuffour/1880272838?i=1880272846" target="_blank" rel="noopener noreferrer" aria-label="Listen to W'asem on Apple Music">↗</a>
-								<details class="hero-release-player">
-									<summary>Listen here</summary>
-									<iframe src="https://embed.music.apple.com/us/album/jehovah-nissi-ep/1880272838?i=1880272846" title="Listen to W'asem by Jubilare featuring Kweku Teye and Enuonyam Akuffo Tuffour" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-								</details>
+							<div class="hero-art hero-art-connect" aria-hidden="true"><span class="hero-art-orbit hero-art-orbit-one"></span><span class="hero-art-orbit hero-art-orbit-two"></span><div class="hero-art-disc"><span>MW</span></div><span class="hero-art-note">♫</span><span class="hero-art-label">YOUR SOUND · YOUR PEOPLE</span><span class="hero-art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+						</article>
+						<article class="hero-slide" data-hero-slide role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true" inert>
+							<div class="hero-slide-copy">
+								<p class="eyebrow">Make your next move</p>
+								<h2>Find a stage.<span>Take your sound further.</span></h2>
+								<p>Explore gigs, share your skills, and connect with people looking for musicians.</p>
+								<div class="hero-actions"><button class="hero-button hero-button-primary" type="button" data-open-community-tab="gigs">Explore opportunities <span aria-hidden="true">→</span></button><button class="hero-button hero-button-secondary" type="button" data-open-community-tab="marketplace">Visit the instrument shop</button></div>
 							</div>
-						</div>
+							<div class="hero-art hero-art-opportunities" aria-hidden="true"><span class="hero-stage-glow"></span><span class="hero-stage-beam"></span><span class="hero-stage-platform"></span><span class="hero-stage-mic">♫</span><span class="hero-stage-label">GIGS · COLLABORATIONS · NEW DIRECTIONS</span></div>
+						</article>
+						<article class="hero-slide" data-hero-slide role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true" inert>
+							<div class="hero-slide-copy">
+								<p class="eyebrow">Listen together</p>
+								<h2>Discover a new sound.<span>Pass it on.</span></h2>
+								<p>Share what inspires you, listen with the community, and find your next favorite track.</p>
+								<div class="hero-actions"><button class="hero-button hero-button-primary" type="button" data-open-community-tab="listen">Listen with the community <span aria-hidden="true">→</span></button><button class="hero-button hero-button-secondary" type="button" data-open-community-tab="chat">Join a conversation</button></div>
+							</div>
+							<div class="hero-art hero-art-listening">
+								<div class="hero-release-card"><span class="hero-release-art" aria-hidden="true">♫</span><span class="hero-release-copy"><small>FEATURED RELEASE</small><strong>W'asem</strong><span>Jubilare</span></span><a class="hero-release-arrow" href="https://music.apple.com/us/album/wasem-feat-kweku-teye-and-enuonyam-akuffo-tuffour/1880272838?i=1880272846" target="_blank" rel="noopener noreferrer" aria-label="Listen to W'asem on Apple Music">↗</a><details class="hero-release-player"><summary>Listen here</summary><iframe src="https://embed.music.apple.com/us/album/jehovah-nissi-ep/1880272838?i=1880272846" title="Listen to W'asem by Jubilare featuring Kweku Teye and Enuonyam Akuffo Tuffour" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></details></div>
+								<div class="hero-listening-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+							</div>
+						</article>
+					</div>
+					<div class="hero-carousel-controls">
+						<button class="hero-carousel-arrow" id="heroCarouselPrevious" type="button" aria-label="Previous highlight">←</button>
+						<div class="hero-carousel-dots" role="group" aria-label="Choose a community highlight"><button type="button" data-hero-slide-to="0" aria-label="Show highlight 1: Community" aria-pressed="true"></button><button type="button" data-hero-slide-to="1" aria-label="Show highlight 2: Opportunities" aria-pressed="false"></button><button type="button" data-hero-slide-to="2" aria-label="Show highlight 3: Music" aria-pressed="false"></button></div>
+						<span class="hero-carousel-count" id="heroCarouselCount" aria-hidden="true">01 / 03</span>
+						<button class="hero-carousel-arrow hero-carousel-rotation" id="heroCarouselRotation" type="button" aria-label="Pause carousel" aria-pressed="false">Pause</button>
+						<button class="hero-carousel-arrow" id="heroCarouselNext" type="button" aria-label="Next highlight">→</button>
 					</div>
 				</header>
 				<section class="hero-promo-carousel" id="heroPromoCarousel" aria-label="Gospel concert videos"><div class="hero-promo-heading"><div><p class="eyebrow">From the gospel stage</p><h3>Concert picks</h3></div><div class="hero-promo-controls"><button class="hero-promo-nav" id="heroPromoPrevious" type="button" aria-label="Previous concert video">←</button><button class="hero-promo-nav" id="heroPromoNext" type="button" aria-label="Next concert video">→</button></div></div><div class="hero-promo-list" id="heroPromoList" aria-live="polite"></div></section>
@@ -150,10 +164,11 @@
 			<header class="content-heading"><div><p class="eyebrow">Admin only</p><h2>Admin account details</h2><p>Approve members, add accounts, change roles, delete or restore accounts, export the directory, and manage backups. Admins only.</p></div><span class="dashboard-date" id="dashboardDate"></span></header>
 
 			<section class="panel admin-profile-panel" aria-labelledby="adminProfileHeading">
-				<div><p class="eyebrow">Public profile</p><h3 id="adminProfileHeading">Admin profile</h3><p>Your photo and short introduction appear on the community About admin page.</p></div>
+				<div><p class="eyebrow">Public profile</p><h3 id="adminProfileHeading">Admin profile</h3><p>Your chosen public name, photo, and short introduction appear across the community. Your account name stays private.</p></div>
 				<form id="adminProfileForm" class="admin-profile-form">
 					<div class="admin-profile-photo"><span class="avatar admin-profile-preview" id="adminProfilePreview">MW</span><div class="field"><label for="adminProfileFile">Profile picture</label><input id="adminProfileFile" name="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP up to 5 MB.</small><label class="inline-check admin-profile-remove" id="adminProfileRemoveLabel"><input id="adminRemoveProfileAvatar" type="checkbox"> Remove current profile picture</label></div></div>
-					<div class="field"><label for="adminProfileBio">Short description</label><textarea id="adminProfileBio" name="bio" rows="3" maxlength="300" placeholder="Introduce yourself to the music community…"></textarea><small>Up to 300 characters.</small></div>
+					<div class="field"><label for="adminPublicDisplayName">Public display name</label><input id="adminPublicDisplayName" name="publicName" type="text" maxlength="60" autocomplete="nickname" placeholder="Musicians World Admin"><small>Use a stage name, alias, or community name. Your account name is never shown here.</small></div>
+					<div class="field"><label for="adminProfileBio">Short description</label><textarea id="adminProfileBio" name="bio" rows="3" maxlength="300" placeholder="Introduce yourself to the music community…"></textarea><small>Only your chosen public name, this introduction, and the optional photo are shown to community members. Your full account name, email, location, and account activity stay private. Up to 300 characters.</small></div>
 					<div><button class="primary" type="submit">Save admin profile</button><p class="message" id="adminProfileMessage" role="status"></p></div>
 				</form>
 			</section>

@@ -218,6 +218,11 @@ textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--line); borde
 .recovery { margin-top: 16px; }
 .back-button { min-height: 42px; margin-top: 7px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
 .back-button:hover { color: var(--green); }
+.auth-secondary-actions { display: grid; gap: 6px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.auth-secondary-actions .back-button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; margin: 0; padding: 10px 12px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; font-weight: 650; line-height: 1.45; text-align: center; transition: background .15s, border-color .15s, color .15s; }
+.auth-secondary-actions #showAccountOptionsButton { border-color: var(--line); background: var(--paper); color: var(--ink); }
+.auth-secondary-actions #showAccountOptionsButton:hover { border-color: #c9d1e2; background: #f0f2f8; color: var(--ink); }
+.auth-secondary-actions #showRecoveryButton:hover { background: var(--paper); }
 .server-note { margin-top: 17px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 
 .workspace { min-height: 100vh; padding: 30px clamp(16px, 5vw, 72px); }

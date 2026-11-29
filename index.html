@@ -7,7 +7,7 @@
 	<meta name="description" content="Musicians World is a global network for artists, collaborators, and gig discovery.">
 	<title>Musicians World | Global artist network</title>
 	<link rel="icon" type="image/svg+xml" href="/assets/musicians-world-profile.svg">
-	<link rel="stylesheet" href="style.css?v=41">
+	<link rel="stylesheet" href="style.css?v=42">
 	<script src="translations.js?v=13" defer></script>
 	<script src="app.js?v=50" defer></script>
 </head>
@@ -127,8 +127,10 @@
 						<p class="hint">New Google accounts receive a confirmation email and need administrator approval.</p>
 						<p class="message" id="googleLoginMessage" role="status"></p>
 					</div>
-					<button class="back-button" id="showAccountOptionsButton" type="button">More sign-in options</button>
-					<button class="back-button recovery" id="showRecoveryButton" type="button">Forgot your password? Recover it with a code</button>
+					<div class="auth-secondary-actions">
+						<button class="back-button" id="showAccountOptionsButton" type="button">More sign-in options</button>
+						<button class="back-button recovery" id="showRecoveryButton" type="button">Forgot your password? Recover it with a code</button>
+					</div>
 					<p class="server-note">Passwords and permissions are checked by the Node.js server. New viewer accounts need administrator approval.</p>
 				</section>
 

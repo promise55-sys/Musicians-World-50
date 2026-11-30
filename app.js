@@ -10,6 +10,8 @@ const appView = byId('appView');
 const steps = { setup: byId('setupStep'), login: byId('passwordStep'), signup: byId('signupStep'), recovery: byId('recoveryStep') };
 let csrfToken = '';
 let currentAccount = null;
+let pendingGoogleCredential = '';
+let recoveryCodeAcknowledgementPending = false;
 let initialSetupRequired = false;
 let signingKey = null;
 let recoveryResendTimer = null;
@@ -17,7 +19,7 @@ let googleSignInClientId = '';
 let googleSignInNonce = '';
 let languageChosenBeforeSignIn = false;
 const mobileMode = location.pathname === '/mobile' || location.pathname.startsWith('/mobile/') || new URLSearchParams(location.search).get('mobile') === '1';
-let communityData = { posts: [], replies: [], gigs: [], musicians: [], tracks: [], comments: [], profile: {}, adminProfile: null, user: null };
+let communityData = { posts: [], replies: [], gigs: [], musicians: [], tracks: [], comments: [], bookingRequests: [], profile: {}, adminProfile: null, user: null };
 let chatMembershipLoaded = false;
 let chatJoined = false;
 let chatMembers = [];
@@ -634,6 +636,14 @@ function localizeCountryOptions() {
 	}
 }
 
+function revealSignupDetails(focusId = 'signupName') {
+	const emailStep = byId('signupEmailStep');
+	const detailsStep = byId('signupDetailsStep');
+	if (emailStep) emailStep.hidden = true;
+	if (detailsStep) detailsStep.hidden = false;
+	requestAnimationFrame(() => byId(focusId)?.focus());
+}
+
 function openPendingWorldTab() {
 	if (mobileMode) return null;
 	try {
@@ -648,6 +658,18 @@ function openWorldTab(tab) {
 	if (tab && !tab.closed) tab.location.replace('/world.html');
 }
 
+function setWorkspaceSecurityGate(locked) {
+	const gated = Boolean(locked || recoveryCodeAcknowledgementPending);
+	const tabs = document.querySelector('.workspace-tabs');
+	if (tabs) tabs.hidden = gated;
+	const adminNav = byId('adminNavButton');
+	if (adminNav) adminNav.hidden = gated || currentAccount?.role !== 'admin';
+	const dashboardLink = document.querySelector('.session-actions a[href="/dashboard.html"]');
+	if (dashboardLink) dashboardLink.hidden = gated;
+	const worldLink = byId('worldOpenLink');
+	if (worldLink) worldLink.hidden = gated || mobileMode;
+}
+
 function handleGoogleCredential(response) {
 	const optionsDialog = byId('accountOptionsDialog');
 	const messageId = optionsDialog?.open
@@ -658,19 +680,32 @@ function handleGoogleCredential(response) {
 			const countryCode = byId('signupCountry')?.value || '';
 			if (messageId === 'googleSignupMessage' && !countryCode) {
 				showMessage(messageId, 'Choose the country you are joining from before continuing with Google.');
-				byId('signupCountry').focus();
+				revealSignupDetails('signupCountry');
 				return;
 			}
-			const result = await request('google-login', 'POST', { credential: response.credential, countryCode });
+			pendingGoogleCredential = response.credential;
+			const verificationCode = byId('googleTotpCode')?.value.trim() || '';
+			const result = await request('google-login', 'POST', { credential: pendingGoogleCredential, countryCode, totpCode: verificationCode });
 			if (result.pendingApproval) {
 				let message = result.emailSent
 					? `${result.message} A confirmation email has been sent.`
 					: `${result.message} Email delivery could not be confirmed.`;
 				if (!result.adminNotified) message += ' The request remains visible in the administrator dashboard.';
+				pendingGoogleCredential = '';
 				showMessage(messageId, message, true);
 				return;
 			}
+			if (result.requiresTwoFactor) {
+				const form = byId('googleTwoFactorForm');
+				if (form) form.hidden = false;
+				showMessage(messageId, result.message, true);
+				byId('googleTotpCode')?.focus();
+				return;
+			}
 			csrfToken = result.csrfToken;
+			pendingGoogleCredential = '';
+			byId('googleTwoFactorForm')?.reset();
+			if (byId('googleTwoFactorForm')) byId('googleTwoFactorForm').hidden = true;
 			showMessage(messageId, '');
 			openWorkspace(result.user);
 		} catch (error) {
@@ -740,6 +775,15 @@ function initializeGoogleSignIn(clientId) {
 	document.head.append(script);
 }
 
+byId('googleTwoFactorForm')?.addEventListener('submit', (event) => {
+	event.preventDefault();
+	if (!pendingGoogleCredential) {
+		showMessage('googleLoginMessage', 'Start Google sign-in again to verify this account.');
+		return;
+	}
+	handleGoogleCredential({ credential: pendingGoogleCredential });
+});
+
 async function savePassword(values, checkboxId) {
 	if (!byId(checkboxId).checked || typeof PasswordCredential === 'undefined' || !navigator.credentials?.store) return;
 	try { await navigator.credentials.store(new PasswordCredential({ id: values.username, password: values.password })); } catch {}
@@ -757,6 +801,8 @@ function openWorkspace(user) {
 	const accountOptionsDialog = byId('accountOptionsDialog');
 	if (accountOptionsDialog?.open) accountOptionsDialog.close();
 	currentAccount = user;
+	recoveryCodeAcknowledgementPending = false;
+	setWorkspaceSecurityGate(!user.twoFactorEnabled);
 	updateSeasonalTheme(user);
 	if (loginView) loginView.hidden = true;
 	appView.hidden = false;
@@ -767,7 +813,7 @@ function openWorkspace(user) {
 	byId('roleBadge').textContent = roleLabel(user.role);
 	byId('roleBadge').title = user.role === 'admin' ? 'Community member and community administrator' : user.role === 'staff' ? 'Community member and staff' : 'Community member';
 	byId('roleDescription').textContent = user.role === 'admin' ? 'Member access plus community and account administration.' : user.role === 'staff' ? 'Staff access with full musician community participation.' : 'Member access: discover, share, listen, and connect.';
-	byId('adminNavButton').hidden = user.role !== 'admin';
+	byId('adminNavButton').hidden = user.role !== 'admin' || !user.twoFactorEnabled;
 	byId('adminAccountsTab').hidden = user.role !== 'admin';
 	byId('community').before(byId('userDashboard'));
 	byId('adminTools').hidden = user.role !== 'admin';
@@ -795,9 +841,9 @@ function openWorkspace(user) {
 	const route = readWorkspaceRoute(dashboardParams);
 	const requestedView = route.view;
 	const paymentReturn = dashboardParams.get('marketplace') === 'payment';
-	selectDashboardTab(requestedView === 'community' || paymentReturn ? 'community' : requestedView === 'account' ? 'accountServices' : 'userDashboard');
+	selectDashboardTab(!user.twoFactorEnabled ? 'accountServices' : requestedView === 'community' || paymentReturn ? 'community' : requestedView === 'account' ? 'accountServices' : 'userDashboard');
 	const requestedCommunityTab = route.tab || (paymentReturn ? 'marketplace' : '');
-	if (['feed', 'gigs', 'musicians', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedCommunityTab)) {
+	if (user.twoFactorEnabled && ['feed', 'gigs', 'musicians', 'bookingRequests', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedCommunityTab)) {
 		selectCommunityTab(requestedCommunityTab);
 		if (requestedCommunityTab === 'chat') {
 			void loadChatMembership().then(() => {
@@ -806,18 +852,20 @@ function openWorkspace(user) {
 			});
 		}
 	}
-	if (requestedView === 'community' && dashboardParams.get('action') === 'post') {
+	if (user.twoFactorEnabled && requestedView === 'community' && dashboardParams.get('action') === 'post') {
 		window.setTimeout(() => {
 			byId('communityPostBody')?.focus();
 			byId('communityPostForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		}, 0);
 	}
-	void loadCommunity();
-	startCallInboxPolling();
-	initializeWorldWidgets();
-	void prepareSigningKey();
 	void loadAccount();
-	if (user.role === 'admin') {
+	if (user.twoFactorEnabled) {
+		void loadCommunity();
+		startCallInboxPolling();
+		initializeWorldWidgets();
+		void prepareSigningKey();
+	}
+	if (user.twoFactorEnabled && user.role === 'admin') {
 		void loadUsers();
 		void loadApprovals();
 		void loadDeletedUsers();
@@ -826,21 +874,21 @@ function openWorkspace(user) {
 		if (!window.adminApprovalTimer) window.adminApprovalTimer = setInterval(() => { void loadApprovals(); }, 30_000);
 		if (!window.adminActivityTimer) window.adminActivityTimer = setInterval(() => { void loadAdminActivity(); }, 60_000);
 	}
-	if (!window.chatRefreshTimer) window.chatRefreshTimer = setInterval(() => {
+	if (user.twoFactorEnabled && !window.chatRefreshTimer) window.chatRefreshTimer = setInterval(() => {
 		void loadChatMessages();
 		if (chatJoined && Date.now() - chatMembershipLastFetched >= 30_000) void loadChatMembership();
 	}, 3_000);
 }
 
 document.addEventListener('visibilitychange', () => {
-	if (document.visibilityState === 'visible') void loadChatMessages();
+	if (document.visibilityState === 'visible' && currentAccount?.twoFactorEnabled && !recoveryCodeAcknowledgementPending) void loadChatMessages();
 });
 
 function readWorkspaceRoute(params) {
 	const requestedView = params.get('view') || params.get('nextView');
 	const view = ['dashboard', 'community', 'account'].includes(requestedView) ? requestedView : 'dashboard';
 	const requestedTab = params.get('tab') || params.get('nextTab');
-	const tab = ['feed', 'gigs', 'musicians', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedTab) ? requestedTab : '';
+	const tab = ['feed', 'gigs', 'musicians', 'bookingRequests', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedTab) ? requestedTab : '';
 	return { view, tab: view === 'community' ? tab : '' };
 }
 
@@ -997,16 +1045,27 @@ byId('accountEmailButton')?.addEventListener('click', () => {
 byId('accountCreateButton')?.addEventListener('click', () => {
 	byId('accountOptionsDialog')?.close();
 	setStep('signup');
-	requestAnimationFrame(() => byId('signupName')?.focus());
+	requestAnimationFrame(() => byId('signupEmail')?.focus());
 });
 byId('accountOptionsCancel')?.addEventListener('click', () => byId('accountOptionsDialog')?.close());
+byId('signupContinueButton')?.addEventListener('click', () => {
+	const email = byId('signupEmail');
+	if (!email?.reportValidity()) return;
+	revealSignupDetails();
+});
+byId('signupChangeEmailButton')?.addEventListener('click', () => {
+	byId('signupDetailsStep').hidden = true;
+	byId('signupEmailStep').hidden = false;
+	showMessage('signupMessage', '');
+	byId('signupEmail')?.focus();
+});
 
 function initializeSplash() {
 	const splash = byId('welcomeSplash');
 	const continueButton = splash?.querySelector('[data-enter-site]');
 	if (!splash || !continueButton) return;
 	const requestedCommunityTab = new URLSearchParams(location.search).get('tab');
-	const directCommunityTab = ['feed', 'gigs', 'musicians', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedCommunityTab);
+	const directCommunityTab = ['feed', 'gigs', 'musicians', 'bookingRequests', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedCommunityTab);
 	if (location.hash === '#signin' || new URLSearchParams(location.search).get('signup') === '1' || directCommunityTab) {
 		splash.hidden = true;
 		return;
@@ -1017,6 +1076,7 @@ function initializeSplash() {
 initializeSplash();
 
 function selectCommunityTab(name) {
+	if (!currentAccount?.twoFactorEnabled || recoveryCodeAcknowledgementPending) return;
 	for (const button of document.querySelectorAll('[data-community-tab]')) {
 		const selected = button.dataset.communityTab === name;
 		button.classList.toggle('active', selected);
@@ -1028,7 +1088,9 @@ function selectCommunityTab(name) {
 function selectDashboardTab(name) {
 	const panels = ['community', 'userDashboard', 'accountServices', 'adminDashboard'];
 	const allowed = panels.includes(name) && (name !== 'adminDashboard' || currentAccount?.role === 'admin');
-	const selectedPanel = allowed ? name : 'community';
+	const selectedPanel = !currentAccount?.twoFactorEnabled || recoveryCodeAcknowledgementPending
+		? 'accountServices'
+		: allowed ? name : 'community';
 	for (const button of document.querySelectorAll('[data-dashboard-tab]')) {
 		const selected = button.dataset.dashboardTab === selectedPanel;
 		button.classList.toggle('active', selected);
@@ -1216,6 +1278,7 @@ function renderCommunity() {
 	}
 
 	const countries = renderMusicianDirectory();
+	renderBookingRequests();
 	renderTracks();
 	renderMarketplaceListings();
 	void loadChatMessages();
@@ -1246,11 +1309,16 @@ function renderMusicianDirectory() {
 	const grid = byId('musicianGrid');
 	grid.replaceChildren();
 	const countryFilter = byId('musicianCountryFilter');
+	const bookingRecipient = byId('bookingRecipient');
 	const selectedCountry = countryFilter?.value || '';
 	const countries = [...new Set([...communityData.musicians.map((musician) => musician.country), detectedCountry].filter(Boolean))].sort((a, b) => a.localeCompare(b));
 	if (countryFilter) {
 		countryFilter.replaceChildren(new Option('All countries', ''), ...countries.map((country) => new Option(country, country)));
 		countryFilter.value = countries.includes(selectedCountry) ? selectedCountry : '';
+	}
+	if (bookingRecipient) {
+		const eligibleMusicians = communityData.musicians.filter((musician) => musician.id !== communityData.user?.id && ['singer', 'instrumentalist'].includes(musician.member_type));
+		bookingRecipient.replaceChildren(new Option('Choose a musician', ''), ...eligibleMusicians.map((musician) => new Option(`${musician.full_name} (@${musician.username})`, String(musician.id))));
 	}
 	const visibleMusicians = communityData.musicians.filter((musician) => !selectedCountry || String(musician.country || '').toLocaleLowerCase() === selectedCountry.toLocaleLowerCase());
 	byId('musicianCount').textContent = `${visibleMusicians.length} ${visibleMusicians.length === 1 ? 'musician' : 'musicians'}${selectedCountry ? ` in ${selectedCountry}` : ''}`;
@@ -1298,9 +1366,78 @@ function renderMusicianDirectory() {
 			card.append(contact);
 		} else if (musician.id === communityData.user.id) addText(card, 'span', 'you-label', 'Your profile');
 		else addText(card, 'span', 'private-contact', 'Contact details not shared');
+		if (musician.id !== communityData.user.id && ['singer', 'instrumentalist'].includes(musician.member_type)) {
+			const requestBooking = document.createElement('button');
+			requestBooking.type = 'button';
+			requestBooking.className = 'text-button musician-booking-button';
+			requestBooking.dataset.bookingRecipient = String(musician.id);
+			requestBooking.textContent = 'Ask about a booking';
+			card.append(requestBooking);
+		}
 		grid.append(card);
 	}
 	return countries;
+}
+
+function renderBookingRequests() {
+	const requests = communityData.bookingRequests || [];
+	const currentUserId = Number(communityData.user?.id);
+	const received = byId('bookingReceivedList');
+	const sent = byId('bookingSentList');
+	received.replaceChildren();
+	sent.replaceChildren();
+	const eventLabels = {
+		'live-performance': 'Live performance',
+		wedding: 'Wedding',
+		worship: 'Worship service',
+		'studio-session': 'Studio session',
+		other: 'Other event',
+	};
+	const statusLabels = { pending: 'Awaiting a response', interested: 'Interested · discuss details directly', declined: 'Declined', withdrawn: 'Withdrawn' };
+	const renderRequest = (request, incoming) => {
+		const card = document.createElement('article');
+		card.className = 'booking-request-card';
+		const heading = document.createElement('div');
+		heading.className = 'booking-request-heading';
+		addText(heading, 'h4', '', incoming ? request.requester_name : request.recipient_name);
+		addText(heading, 'span', `booking-status booking-status-${request.status}`, statusLabels[request.status] || 'Inquiry update');
+		card.append(heading);
+		addText(card, 'p', 'booking-request-meta', `${eventLabels[request.event_type] || 'Music event'} · ${request.location}${request.event_date ? ` · ${communityDate(request.event_date, { dateStyle: 'long' })}` : ''}`);
+		addText(card, 'p', 'booking-request-message', request.message);
+		if (request.status === 'interested') addText(card, 'p', 'booking-request-note', 'This response does not confirm a booking, reserve a date, or agree to payment.');
+		const actions = document.createElement('div');
+		actions.className = 'booking-request-actions';
+		const addAction = (label, response, primary = false) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = primary ? 'primary' : 'text-button';
+			button.textContent = label;
+			button.addEventListener('click', async () => {
+				button.disabled = true;
+				try {
+					const result = await request('booking-request-response', 'POST', { id: request.id, response });
+					showMessage('bookingRequestMessage', result.message, true);
+					await loadCommunity();
+				} catch (error) {
+					showMessage('bookingRequestMessage', error.message);
+					button.disabled = false;
+				}
+			});
+			actions.append(button);
+		};
+		if (incoming && request.status === 'pending') {
+			addAction('Interested', 'interested', true);
+			addAction('Decline', 'declined');
+		} else if (!incoming && request.status === 'pending') addAction('Withdraw inquiry', 'withdrawn');
+		if (actions.childElementCount) card.append(actions);
+		return card;
+	};
+	for (const inquiry of requests) {
+		const incoming = Number(inquiry.recipient_id) === currentUserId;
+		(incoming ? received : sent).append(renderRequest(inquiry, incoming));
+	}
+	if (!received.childElementCount) addText(received, 'p', 'community-empty', 'No booking inquiries have been sent to you yet.');
+	if (!sent.childElementCount) addText(sent, 'p', 'community-empty', 'You have not sent a booking inquiry yet.');
 }
 
 async function loadCommunity() {
@@ -2540,6 +2677,15 @@ document.querySelectorAll('[data-community-tab]').forEach((button) => {
 	});
 });
 byId('musicianCountryFilter')?.addEventListener('change', () => renderMusicianDirectory());
+byId('musicianGrid')?.addEventListener('click', (event) => {
+	const button = event.target.closest('[data-booking-recipient]');
+	if (!button) return;
+	selectDashboardTab('community');
+	selectCommunityTab('bookingRequests');
+	byId('bookingRecipient').value = button.dataset.bookingRecipient;
+	byId('bookingEventType').focus();
+	byId('bookingRequestForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 document.querySelectorAll('[data-open-community-tab]').forEach((button) => {
 	button.addEventListener('click', () => {
 		const tab = button.dataset.openCommunityTab;
@@ -2583,6 +2729,24 @@ byId('communityGigForm')?.addEventListener('submit', async (event) => {
 		await loadCommunity();
 	} catch (error) { showMessage('communityGigMessage', error.message); }
 	finally { button.disabled = false; }
+});
+
+byId('bookingRequestForm')?.addEventListener('submit', async (event) => {
+	event.preventDefault();
+	const form = event.currentTarget;
+	const button = form.querySelector('[type="submit"]');
+	button.disabled = true;
+	showMessage('bookingRequestMessage', '');
+	try {
+		const result = await request('booking-request', 'POST', formValues(form));
+		form.reset();
+		showMessage('bookingRequestMessage', result.message, true);
+		await loadCommunity();
+	} catch (error) {
+		showMessage('bookingRequestMessage', error.message);
+	} finally {
+		button.disabled = false;
+	}
 });
 
 byId('chatRoomSelect')?.addEventListener('change', () => {
@@ -2833,7 +2997,8 @@ async function loadAccount() {
 		const result = await request('account', 'GET');
 		currentAccount = result.user;
 		byId('accountEmail').value = result.email || '';
-		setTwoFactorState(result.twoFactorEnabled);
+		setTwoFactorState(result.twoFactorEnabled, result.recoveryCodesRemaining);
+		setWorkspaceSecurityGate(!result.twoFactorEnabled);
 	} catch (error) {
 		showMessage('accountMessage', error.message);
 	}
@@ -3252,6 +3417,13 @@ for (const id of ['username', 'password']) {
 byId('signupForm')?.addEventListener('submit', async (event) => {
 	event.preventDefault();
 	const form = event.currentTarget;
+	if (byId('signupDetailsStep')?.hidden) {
+		const email = byId('signupEmail');
+		if (!email?.reportValidity()) return;
+		revealSignupDetails();
+		return;
+	}
+	if (!form.reportValidity()) return;
 	const values = formValues(form);
 	try {
 		const result = await request('signup', 'POST', values);
@@ -3271,7 +3443,7 @@ document.querySelectorAll('[data-auth-mode]').forEach((button) => {
 		if (mode !== 'login' && mode !== 'signup') return;
 		showMessage(mode === 'signup' ? 'signupMessage' : 'loginMessage', '');
 		setStep(mode);
-		byId(mode === 'signup' ? 'signupName' : 'username').focus();
+		byId(mode === 'signup' ? 'signupEmail' : 'username').focus();
 	});
 });
 byId('cancelSignupButton')?.addEventListener('click', () => {
@@ -3385,13 +3557,33 @@ byId('passwordSettingsForm')?.addEventListener('submit', async (event) => {
 	} catch (error) { showMessage('passwordSettingsMessage', error.message); }
 });
 
-function setTwoFactorState(enabled) {
+function setTwoFactorState(enabled, recoveryCount) {
 	const on = Boolean(enabled);
 	byId('twoFactorStatus').textContent = on ? 'Enabled' : 'Not enabled';
 	byId('twoFactorStatus').classList.toggle('enabled', on);
 	byId('twoFactorOff').hidden = on;
 	byId('twoFactorOn').hidden = !on;
 	byId('twoFactorSetup').hidden = true;
+	byId('twoFactorRequiredNotice').hidden = on;
+	if (byId('twoFactorRecoveryCount')) {
+		byId('twoFactorRecoveryCount').textContent = recoveryCount === 0
+			? 'No unused recovery codes are available. Create a set and save it somewhere private.'
+			: Number.isInteger(recoveryCount) ? `${recoveryCount} unused recovery ${recoveryCount === 1 ? 'code' : 'codes'} remain.`
+				: '';
+	}
+}
+
+function showRecoveryCodes(codes, requireAcknowledgement = false) {
+	const list = byId('recoveryCodesList');
+	list.replaceChildren(...codes.map((code) => {
+		const item = document.createElement('li');
+		item.textContent = code;
+		return item;
+	}));
+	recoveryCodeAcknowledgementPending = requireAcknowledgement;
+	byId('acknowledgeRecoveryCodesButton').textContent = requireAcknowledgement ? 'I’ve saved my codes' : 'Done';
+	byId('recoveryCodesPanel').hidden = false;
+	setWorkspaceSecurityGate(!currentAccount?.twoFactorEnabled);
 }
 
 byId('beginTwoFactorButton')?.addEventListener('click', async (event) => {
@@ -3413,20 +3605,40 @@ byId('enableTwoFactorForm')?.addEventListener('submit', async (event) => {
 	event.preventDefault();
 	try {
 		const result = await request('enable-two-factor', 'POST', formValues(event.currentTarget));
-		setTwoFactorState(true);
+		currentAccount = { ...currentAccount, twoFactorEnabled: true };
+		setTwoFactorState(true, result.recoveryCodes.length);
 		event.currentTarget.reset();
 		showMessage('twoFactorMessage', result.message, true);
+		showRecoveryCodes(result.recoveryCodes, true);
 	} catch (error) { showMessage('twoFactorMessage', error.message); }
 });
 
-byId('disableTwoFactorForm')?.addEventListener('submit', async (event) => {
+byId('regenerateRecoveryCodesForm')?.addEventListener('submit', async (event) => {
 	event.preventDefault();
 	try {
-		const result = await request('disable-two-factor', 'POST', formValues(event.currentTarget));
-		setTwoFactorState(false);
+		const result = await request('regenerate-two-factor-recovery-codes', 'POST', formValues(event.currentTarget));
 		event.currentTarget.reset();
+		setTwoFactorState(true, result.recoveryCodes.length);
 		showMessage('twoFactorMessage', result.message, true);
+		showRecoveryCodes(result.recoveryCodes);
 	} catch (error) { showMessage('twoFactorMessage', error.message); }
+});
+
+byId('downloadRecoveryCodesButton')?.addEventListener('click', () => {
+	const codes = Array.from(byId('recoveryCodesList').querySelectorAll('li'), (item) => item.textContent);
+	if (!codes.length) return;
+	const blob = new Blob([`Musicians World one-time recovery codes\n\n${codes.join('\n')}\n\nKeep these codes private. Each code works once.\n`], { type: 'text/plain;charset=utf-8' });
+	const url = URL.createObjectURL(blob);
+	const link = document.createElement('a');
+	link.href = url;
+	link.download = 'musicians-world-recovery-codes.txt';
+	link.click();
+	URL.revokeObjectURL(url);
+});
+
+byId('acknowledgeRecoveryCodesButton')?.addEventListener('click', () => {
+	byId('recoveryCodesPanel').hidden = true;
+	if (recoveryCodeAcknowledgementPending) location.reload();
 });
 
 byId('staffForm')?.addEventListener('submit', async (event) => {

@@ -7,9 +7,9 @@
 	<meta name="description" content="Learn how Musicians World works, find music opportunities, and get answers about safety and privacy.">
 	<title>Community guide | Musicians World</title>
 	<link rel="icon" type="image/svg+xml" href="/assets/musicians-world-profile.svg">
-	<link rel="stylesheet" href="/style.css?v=26">
+	<link rel="stylesheet" href="/style.css?v=27">
 	<script src="/translations.js?v=5" defer></script>
-	<script src="/guide.js?v=1" defer></script>
+	<script src="/guide.js?v=2" defer></script>
 </head>
 <body>
 	<main class="workspace theme-dark guide-workspace">
@@ -28,8 +28,10 @@
 				<nav class="guide-navigation" id="guideNavigation">
 					<a href="#about" data-guide-link="about">About</a>
 					<a href="#how-it-works" data-guide-link="how-it-works">How it works</a>
+					<a href="#learning" data-guide-link="learning">Music learning</a>
 					<a href="#opportunities" data-guide-link="opportunities">Opportunities</a>
 					<a href="#guidelines" data-guide-link="guidelines">Community guidelines</a>
+					<a href="#terms" data-guide-link="terms">Terms of use</a>
 					<a href="#privacy" data-guide-link="privacy">Privacy</a>
 					<a href="#help" data-guide-link="help">Help &amp; FAQs</a>
 				</nav>
@@ -57,7 +59,7 @@
 					<ol class="guide-steps">
 						<li><span>01</span><div><h3>Create your account</h3><p>Share your name, choose a username, and select the country you are joining from. New accounts may need approval before accessing the community.</p></div></li>
 						<li><span>02</span><div><h3>Introduce yourself</h3><p>Add a short bio, music interests, and optional public contact or profile details. Only share information you are comfortable making visible.</p></div></li>
-						<li><span>03</span><div><h3>Explore your music spaces</h3><p>Post to the scene, meet musicians, browse gigs, share music, join chat rooms, or explore the instrument marketplace.</p></div></li>
+						<li><span>03</span><div><h3>Explore your music spaces</h3><p>Use the learning centre, post to the scene, meet musicians, send a private booking inquiry, browse gigs, share music, join chat rooms, or explore the instrument marketplace.</p></div></li>
 						<li><span>04</span><div><h3>Build real connections</h3><p>Be respectful, keep communication clear, and agree on details directly before making plans with other members.</p></div></li>
 					</ol>
 					<div class="guide-quick-links" aria-label="Explore community features">
@@ -68,10 +70,44 @@
 					</div>
 				</section>
 
+				<section class="guide-page" data-guide-page="learning" aria-labelledby="learningTitle" hidden>
+					<p class="eyebrow">LEARN, PRACTISE, MAKE MUSIC</p>
+					<h2 id="learningTitle">Music learning and resources</h2>
+					<p class="guide-lead">Practical starting points for developing your craft, preparing for a performance, recording ideas, and working well with other musicians. Choose one small step and put it into practice.</p>
+					<div class="guide-faq-tools">
+						<label class="guide-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search music learning resources</span><input id="learningSearch" type="search" placeholder="Search music resources…" autocomplete="off"></label>
+						<div class="guide-faq-filters" role="group" aria-label="Filter music resources by topic">
+							<button type="button" class="active" data-learning-filter="all" aria-pressed="true">All resources</button>
+							<button type="button" data-learning-filter="practice" aria-pressed="false">Practice</button>
+							<button type="button" data-learning-filter="songwriting" aria-pressed="false">Songwriting</button>
+							<button type="button" data-learning-filter="performance" aria-pressed="false">Performance</button>
+							<button type="button" data-learning-filter="recording" aria-pressed="false">Recording</button>
+							<button type="button" data-learning-filter="music-business" aria-pressed="false">Music business</button>
+						</div>
+					</div>
+					<p class="guide-faq-count" id="learningResultCount" role="status" aria-live="polite"></p>
+					<div class="guide-learning-grid" id="learningResources">
+						<article class="guide-learning-card" data-learning-category="practice"><p class="guide-tag">PRACTICE</p><h3>Build a practice session that works</h3><p>Choose one musical goal before you begin. Divide your time between warm-up, a difficult passage, and playing something you enjoy.</p><ol><li>Start slowly enough to play accurately.</li><li>Repeat a short section, then connect it to the next section.</li><li>Record a short take and write down one improvement for next time.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="practice"><p class="guide-tag">EAR TRAINING</p><h3>Listen with a musician’s ear</h3><p>Use a song you have permission to listen to as a study reference. Focus on one element at a time instead of trying to hear everything at once.</p><ol><li>Tap the pulse and notice where the accents fall.</li><li>Listen for bass, harmony, rhythm, and melody separately.</li><li>Sing or play back a short phrase from memory.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="songwriting"><p class="guide-tag">SONGWRITING</p><h3>Turn a musical idea into a song</h3><p>Start with a short motif, a lyric line, or a rhythm. Let a small idea develop before adding more layers.</p><ol><li>Record the first idea so you can return to it.</li><li>Try a repeated section and a contrasting section.</li><li>Read the lyrics aloud and remove words that do not help the story.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="performance"><p class="guide-tag">PERFORMANCE</p><h3>Prepare for a confident performance</h3><p>Make the practical details part of rehearsal so you can focus on the music when it is time to play.</p><ol><li>Practise the full set in order, including transitions.</li><li>Confirm timing, equipment, venue access, and other expectations directly.</li><li>Bring a set list and a backup plan for essential gear.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="recording"><p class="guide-tag">RECORDING</p><h3>Make a clear first demo</h3><p>A useful demo captures the musical idea clearly; expensive equipment is not a requirement for getting started.</p><ol><li>Choose a quiet space and position the microphone consistently.</li><li>Record a short test and listen for clipping or background noise.</li><li>Save a separate copy of the original recording before editing.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="music-business"><p class="guide-tag">MUSIC BUSINESS</p><h3>Share music with care</h3><p>Keep track of who created a recording and what permissions you have before sharing or publishing it.</p><ol><li>Ask collaborators how they want to be credited.</li><li>Use recordings, samples, images, and lyrics only when you have permission.</li><li>Keep written notes about agreed roles, costs, and next steps.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="music-business"><p class="guide-tag">COLLABORATION</p><h3>Make a collaboration easier</h3><p>A clear brief helps everyone understand what they are making and how they will work together.</p><ol><li>Describe the musical direction and what you need from each person.</li><li>Agree on a deadline, file format, communication channel, and credit expectations.</li><li>Share drafts privately until everyone agrees they are ready to publish.</li></ol></article>
+						<article class="guide-learning-card" data-learning-category="performance"><p class="guide-tag">NEXT STEPS</p><h3>Build a realistic music goal</h3><p>Progress is easier to notice when a goal describes an action you can take, not only an outcome you cannot control.</p><ol><li>Choose one skill or project to focus on this month.</li><li>Set a small weekly action that fits your schedule.</li><li>Review what worked and adjust the next step without comparing your path to someone else’s.</li></ol></article>
+					</div>
+					<p class="guide-faq-empty" id="learningEmpty" hidden>No resources match that search. Try another word or choose a different topic.</p>
+					<p class="guide-safety-note"><strong>Keep learning safely:</strong> Respect the rights and privacy of other creators. These resources are general learning prompts, not legal, financial, or professional advice.</p>
+					<div class="guide-quick-links" aria-label="Put learning into practice">
+						<a href="/?tab=listen#signin">Share a track with the community <span aria-hidden="true">→</span></a>
+						<a href="/?tab=musicians#signin">Find musicians to learn with <span aria-hidden="true">→</span></a>
+					</div>
+				</section>
+
 				<section class="guide-page" data-guide-page="opportunities" aria-labelledby="opportunitiesTitle" hidden>
 					<p class="eyebrow">MAKE YOUR NEXT MOVE</p>
 					<h2 id="opportunitiesTitle">Opportunities for every stage</h2>
-					<p class="guide-lead">Find ways to perform, collaborate, and grow your music practice. Listings are shared by members, so always confirm the details with the person who posted them.</p>
+					<p class="guide-lead">Find ways to perform, collaborate, and grow your music practice. Listings and booking inquiries are shared by members, so always confirm the details directly.</p>
 					<div class="guide-opportunity-list">
 						<article class="guide-opportunity"><span class="guide-opportunity-icon" aria-hidden="true">♫</span><div><p class="guide-tag">PERFORM</p><h3>Find a gig</h3><p>Browse performance opportunities and look for the location, date, style, and contact details that fit you.</p><a href="/?tab=gigs#signin">Explore gig listings <span aria-hidden="true">→</span></a></div></article>
 						<article class="guide-opportunity"><span class="guide-opportunity-icon" aria-hidden="true">◎</span><div><p class="guide-tag">COLLABORATE</p><h3>Meet musicians</h3><p>Discover community profiles and find people to share ideas, rehearsals, or a new project with.</p><a href="/?tab=musicians#signin">Explore the musician directory <span aria-hidden="true">→</span></a></div></article>
@@ -91,6 +127,20 @@
 						<article><span aria-hidden="true">04</span><div><h3>Protect your safety</h3><p>Do not post passwords, payment details, private account information, or someone else's personal information. Verify arrangements before meeting or paying.</p></div></article>
 						<article><span aria-hidden="true">05</span><div><h3>Help keep spaces useful</h3><p>Stay on topic, avoid spam, and communicate clearly. If something feels unsafe or violates these guidelines, contact your community administrator.</p></div></article>
 					</div>
+				</section>
+
+				<section class="guide-page" data-guide-page="terms" aria-labelledby="termsTitle" hidden>
+					<p class="eyebrow">HOW MEMBERSHIP WORKS</p>
+					<h2 id="termsTitle">Terms of use</h2>
+					<p class="guide-lead">These plain-language terms explain the main expectations for using Musicians World. They are a practical overview of this community, not a substitute for legal advice.</p>
+					<div class="guide-guidelines">
+						<article><span aria-hidden="true">01</span><div><h3>Accounts and access</h3><p>Give accurate account details, protect your password and recovery codes, and complete required authenticator verification. New member accounts may require administrator approval before community access is enabled.</p></div></article>
+						<article><span aria-hidden="true">02</span><div><h3>Use the community responsibly</h3><p>Respect other members, follow the community guidelines, and do not impersonate people, harass others, share private information, or post misleading opportunities.</p></div></article>
+						<article><span aria-hidden="true">03</span><div><h3>Share content you have permission to use</h3><p>You are responsible for the music, writing, images, and other material you post. Share only content you created or have permission to use, and respect collaborators' credit and privacy.</p></div></article>
+						<article><span aria-hidden="true">04</span><div><h3>Confirm opportunities directly</h3><p>Gig listings and booking inquiries help members start a conversation. An inquiry is private and non-binding; it does not confirm a booking, reserve a date, guarantee payment, or make Musicians World a party to the arrangement.</p></div></article>
+						<article><span aria-hidden="true">05</span><div><h3>Make safe, informed choices</h3><p>Check details with other members before meeting, sharing files, or making financial arrangements. Musicians World does not guarantee a listing, member identity, collaboration, or opportunity.</p></div></article>
+					</div>
+					<p class="guide-safety-note">For account-specific questions, contact your community administrator. Review the <a href="#privacy">privacy information</a> and <a href="#guidelines">community guidelines</a> before joining.</p>
 				</section>
 
 				<section class="guide-page" data-guide-page="privacy" aria-labelledby="privacyTitle" hidden>
@@ -121,10 +171,12 @@
 					</div>
 					<p class="guide-faq-count" id="faqResultCount" role="status" aria-live="polite"></p>
 					<div class="guide-faq-list" id="faqList">
-						<details class="guide-faq-item" data-faq-category="account"><summary>Who can join Musicians World?</summary><p>Musicians and music lovers from around the world can request an account. Select your country when signing up. New accounts may require administrator approval before you can sign in.</p></details>
+						<details class="guide-faq-item" data-faq-category="account"><summary>Who can join Musicians World?</summary><p>Musicians and music lovers from around the world can request an account. Select your country when signing up. New accounts may require administrator approval before you can sign in. Every account must set up authenticator verification before using community features.</p></details>
 						<details class="guide-faq-item" data-faq-category="account"><summary>How do I create an account?</summary><p>Choose “Join the community” or “Create a viewer account” and complete the form with your name, email, country, username, and password. Use a unique password of at least 12 characters.</p></details>
 						<details class="guide-faq-item" data-faq-category="community"><summary>What can I do after signing in?</summary><p>You can share with the community, discover musicians, browse gigs, listen to shared music, join chat rooms, and explore the instrument marketplace.</p></details>
 						<details class="guide-faq-item" data-faq-category="community"><summary>How do I get help with a gig or community listing?</summary><p>Contact the member who posted it and confirm the details directly. Listings are member-created and are not independently verified or guaranteed by the platform.</p></details>
+						<details class="guide-faq-item" data-faq-category="community"><summary>Does an interested booking inquiry confirm a performance?</summary><p>No. Booking inquiries are private, non-binding conversations. An interested response does not reserve a date, confirm a booking, or process payment. Agree the final terms directly with the other member.</p></details>
+						<details class="guide-faq-item" data-faq-category="account"><summary>What if I lose access to my authenticator?</summary><p>Use one unused recovery code at sign-in. Each recovery code works once; save the codes somewhere private when they are first shown. If you have no recovery codes, contact your community administrator.</p></details>
 						<details class="guide-faq-item" data-faq-category="privacy"><summary>Can other members see my account email or country?</summary><p>Your account email and registration country are private from other members. Authorized administrators may access account details for platform administration. Contact details you add to a public profile or listing may be visible to members.</p></details>
 						<details class="guide-faq-item" data-faq-category="privacy"><summary>What should I do if I feel unsafe?</summary><p>Stop the interaction, avoid sharing more personal or payment information, and contact your community administrator. If you are in immediate danger, contact local emergency services.</p></details>
 						<details class="guide-faq-item" data-faq-category="account"><summary>What if I cannot sign in?</summary><p>Use the password recovery option on the sign-in screen to request a one-time code by email. If you cannot access your account email or do not receive a code, contact your administrator.</p></details>

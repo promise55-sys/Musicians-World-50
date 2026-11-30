@@ -1,7 +1,7 @@
 (() => {
 	'use strict';
 
-	const pageIds = ['about', 'how-it-works', 'opportunities', 'guidelines', 'privacy', 'help'];
+	const pageIds = ['about', 'how-it-works', 'learning', 'opportunities', 'guidelines', 'terms', 'privacy', 'help'];
 	const pages = new Map(Array.from(document.querySelectorAll('[data-guide-page]'), (page) => [page.dataset.guidePage, page]));
 	const navigationLinks = Array.from(document.querySelectorAll('[data-guide-link]'));
 	const previousLink = document.getElementById('guidePrevious');
@@ -84,4 +84,38 @@
 		});
 	}
 	filterFaqs();
+
+	const learningSearch = document.getElementById('learningSearch');
+	const learningResultCount = document.getElementById('learningResultCount');
+	const learningEmpty = document.getElementById('learningEmpty');
+	const learningResources = Array.from(document.querySelectorAll('.guide-learning-card'));
+	const learningFilters = Array.from(document.querySelectorAll('[data-learning-filter]'));
+	let activeLearningCategory = 'all';
+
+	function filterLearningResources() {
+		const query = learningSearch.value.trim().toLocaleLowerCase();
+		let visibleCount = 0;
+		for (const resource of learningResources) {
+			const matchesCategory = activeLearningCategory === 'all' || resource.dataset.learningCategory === activeLearningCategory;
+			const matchesQuery = !query || resource.textContent.toLocaleLowerCase().includes(query);
+			resource.hidden = !(matchesCategory && matchesQuery);
+			if (!resource.hidden) visibleCount += 1;
+		}
+		learningResultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'resource' : 'resources'}`;
+		learningEmpty.hidden = visibleCount > 0;
+	}
+
+	learningSearch.addEventListener('input', filterLearningResources);
+	for (const button of learningFilters) {
+		button.addEventListener('click', () => {
+			activeLearningCategory = button.dataset.learningFilter;
+			for (const filter of learningFilters) {
+				const selected = filter === button;
+				filter.classList.toggle('active', selected);
+				filter.setAttribute('aria-pressed', String(selected));
+			}
+			filterLearningResources();
+		});
+	}
+	filterLearningResources();
 })();

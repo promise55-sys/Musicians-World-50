@@ -3,98 +3,24 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#0b0911">
+	<meta name="theme-color" content="#F5F6F8">
 	<meta name="description" content="Musicians World is a global network for artists, collaborators, and gig discovery.">
 	<title>Musicians World | Global artist network</title>
 	<link rel="icon" type="image/svg+xml" href="/assets/musicians-world-profile.svg">
-	<link rel="stylesheet" href="style.css?v=42">
+	<link rel="stylesheet" href="style.css?v=44">
 	<script src="translations.js?v=13" defer></script>
-	<script src="app.js?v=50" defer></script>
+	<script src="app.js?v=52" defer></script>
 </head>
 <body>
-	<section class="music-splash" id="welcomeSplash" aria-label="Welcome to Musicians World">
-		<div class="splash-stage" aria-hidden="true"><span class="splash-morph"></span><span class="splash-orbit orbit-one"></span><span class="splash-orbit orbit-two"></span><span class="splash-note note-one">♪</span><span class="splash-note note-two">♫</span><span class="splash-note note-three">♬</span><span class="splash-equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-		<nav class="splash-menu" id="splashMenu" aria-label="Welcome menu">
-			<button class="splash-menu-toggle" id="splashMenuToggle" type="button" aria-controls="splashMenuLinks" aria-expanded="false"><span class="splash-menu-icon" aria-hidden="true"></span><span class="splash-menu-toggle-label">Menu</span></button>
-			<div class="splash-menu-links" id="splashMenuLinks">
-				<a href="/info.html#about">About</a>
-				<a href="/info.html#how-it-works">How it works</a>
-				<a href="/info.html#opportunities">Opportunities</a>
-				<a href="/info.html#help">Help</a>
-				<button class="splash-menu-signin" id="splashMenuSignin" type="button">Sign in <span aria-hidden="true">→</span></button>
-			</div>
-		</nav>
-		<div class="splash-layout">
-			<div class="splash-content">
-				<a class="splash-brand" href="/" aria-label="Musicians World home"><span class="splash-brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><span>Musicians World<span class="brand-dot">.</span></span></a>
-				<label class="splash-language"><span>Language</span><select id="introLanguage" aria-label="Choose page language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="sw">Kiswahili</option></select></label>
-				<p class="splash-kicker">A global home for music makers</p>
-				<h1>Every sound<br><span>finds its people.</span></h1>
-				<p class="splash-copy">A home for musicians and music lovers to share ideas, discover new sounds, and make something together.</p>
-				<p class="splash-status" id="splashStatus" role="status" aria-live="polite">Please wait while we prepare your music community.</p>
-				<div class="splash-progress-track" id="splashProgressTrack" role="progressbar" aria-label="Preparing your secure session" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Preparing your secure session">
-					<span class="splash-progress-fill"></span>
-				</div>
-				<div class="splash-actions"><button class="splash-enter" id="splashContinue" type="button" data-enter-site disabled>Preparing your welcome <span aria-hidden="true">♪</span></button><button class="splash-retry" id="splashRetry" type="button" hidden>Try again</button></div>
-				<a class="splash-guide-link" href="/info.html#about">Explore the community guide <span aria-hidden="true">↗</span></a>
-			</div>
-			<div class="splash-visual" aria-hidden="true">
-				<span class="splash-visual-orbit orbit-wide"></span><span class="splash-visual-orbit orbit-tall"></span>
-				<div class="splash-record"><span class="splash-record-groove"></span><span class="splash-record-label">MW</span></div>
-				<span class="splash-visual-note note-a">♪</span><span class="splash-visual-note note-b">♫</span>
-				<div class="splash-visual-caption"><span></span> ONE COMMUNITY · EVERY SOUND</div>
-			</div>
-		</div>
-	</section>
-	<dialog class="account-options-dialog" id="accountOptionsDialog" aria-labelledby="accountOptionsTitle">
-		<form method="dialog" class="account-options-close"><button type="submit" aria-label="Close account options">×</button></form>
-		<p class="splash-kicker">YOUR MUSIC WORLD AWAITS</p>
-		<h2 id="accountOptionsTitle">How would you like to continue?</h2>
-		<p class="account-options-copy">Choose your usual sign-in or start a new community account.</p>
-		<div class="account-options-google" id="accountOptionsGoogleSection">
-			<button class="account-options-google-fallback" id="accountOptionsGoogleFallback" type="button" disabled>Continue with Google</button>
-			<div id="accountOptionsGoogleButton" hidden></div>
-			<p class="account-options-google-note" id="accountOptionsGoogleNote" role="status">Google sign-in is not configured for this site yet.</p>
-			<p class="message" id="accountOptionsGoogleMessage" role="status"></p>
-		</div>
-		<div class="account-options-divider"><span>or use your account</span></div>
-		<div class="account-options-actions"><button class="account-option-primary" id="accountEmailButton" type="button">Sign in with email or username</button><button class="account-option-secondary" id="accountCreateButton" type="button">Create a new account</button></div>
-		<button class="account-options-cancel" id="accountOptionsCancel" type="button">Not now</button>
-	</dialog>
 	<main class="auth-shell" id="loginView">
-		<aside class="brand-panel" aria-label="About Musicians World access">
-			<a class="brand" href="/" aria-label="Musicians World home"><span class="brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><span>Musicians World<span class="brand-dot">.</span></span></a>
-			<div class="brand-story">
-				<p class="eyebrow">Global artist network</p>
-				<h1>Make the world your music scene.</h1>
-				<p>Meet musicians across borders, share ideas, and discover opportunities to play together.</p>
-				<div class="network-art" aria-hidden="true">
-					<svg viewBox="0 0 360 190" focusable="false">
-						<path class="orbit" d="M24 112c36-62 90-81 144-52 55 30 102 21 168-23M24 148c52-33 99-39 142-15 52 29 100 21 164-14" />
-						<circle class="globe" cx="180" cy="96" r="50" />
-						<path class="globe-grid" d="M130 96h100m-50-50c-14 14-22 31-22 50s8 36 22 50m0-100c14 14 22 31 22 50s-8 36-22 50m-35-77c11 7 23 11 35 11s24-4 35-11m-70 54c11-7 23-11 35-11s24 4 35 11" />
-						<path class="music-mark" d="M185 111V74l26-5v34" />
-						<ellipse class="music-mark-dot" cx="178" cy="114" rx="8" ry="5" transform="rotate(-22 178 114)" />
-						<ellipse class="music-mark-dot" cx="204" cy="106" rx="8" ry="5" transform="rotate(-22 204 106)" />
-						<circle cx="51" cy="72" r="5"/><circle cx="308" cy="55" r="5"/><circle cx="80" cy="150" r="4"/><circle cx="282" cy="132" r="4"/>
-					</svg>
-				</div>			<ul class="security-list">
-				<li><span aria-hidden="true">✓</span>Meet musicians around the world</li>
-				<li><span aria-hidden="true">✓</span>Find gigs and collaborations</li>
-				<li><span aria-hidden="true">✓</span>Share ideas across borders</li>
-				<li><span aria-hidden="true">✓</span>Keep your community moving</li>
-			</ul>
-			</div>
-			<footer class="brand-footer"><span>Musicians World</span><span>Artist network · 01</span></footer>
-		</aside>
-
-		<section class="auth-side">
+		<section class="auth-side" aria-labelledby="welcomeTitle">
+			<header class="auth-welcome">
+				<a class="auth-brand" href="/" aria-label="Musicians World home"><span class="brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><span>Musicians World</span></a>
+				<p class="eyebrow">A global home for music makers</p>
+				<h1 id="welcomeTitle">Every sound finds its people.</h1>
+				<p>Meet musicians, learn together, share what you are listening to, and find new ways to make music across borders.</p>
+			</header>
 			<div class="auth-card" aria-live="polite">
-				<a class="mobile-brand brand" href="/" aria-label="Musicians World home"><span class="brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><span>Musicians World<span class="brand-dot">.</span></span></a>
-				<div class="auth-mode-switch" id="authModeSwitch" role="group" aria-label="Account options">
-					<button type="button" data-auth-mode="login" aria-pressed="true">Sign in</button>
-					<button type="button" data-auth-mode="signup" aria-pressed="false">Create account</button>
-				</div>
 				<section id="setupStep" hidden>
 					<p class="step-label"><span></span>Initial setup · Admin</p>
 					<h2>Create your admin account</h2>
@@ -108,30 +34,32 @@
 						<p class="message" id="setupMessage" role="alert"></p>
 					</form>
 				</section>
- 
+
 				<section id="passwordStep">
-					<p class="step-label"><span></span>Account sign in</p>
-					<h2>Welcome back</h2>
-					<p class="intro">Sign in to your Musicians World account and continue your journey.</p>
+					<p class="step-label"><span></span>Member access</p>
+					<h2>Sign in to Musicians World</h2>
+					<p class="intro">Welcome back. Continue to your music community.</p>
+					<div class="google-signin" id="googleSignInSection" hidden>
+						<p class="google-divider">Continue with Google</p>
+						<div id="googleSignInButton"></div>
+						<p class="hint">New Google accounts need administrator approval.</p>
+						<form id="googleTwoFactorForm" class="google-two-factor-form" hidden><label for="googleTotpCode">Authenticator or recovery code</label><input id="googleTotpCode" name="totpCode" autocomplete="one-time-code" maxlength="24" placeholder="Enter your security code" required><button class="text-button" type="submit">Verify and continue</button></form>
+						<p class="message" id="googleLoginMessage" role="status"></p>
+					</div>
+					<div class="auth-divider"><span>or sign in with email</span></div>
 					<form id="loginForm">
 						<div class="field"><label for="username">Email or username</label><input id="username" name="username" autocomplete="username" placeholder="name@example.com or alex.admin" required><p class="hint">Use the email address on your account or your username.</p></div>
 						<div class="field"><label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="reveal" id="togglePassword" type="button" aria-label="Show password">Show</button></div></div>
-						<div class="field login-otp-field" id="loginOtpField" hidden><label for="loginTotpCode">Authenticator code</label><input id="loginTotpCode" name="totpCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000"><p class="hint">Open your authenticator app and enter the current six-digit code.</p></div>
+						<div class="field login-otp-field" id="loginOtpField" hidden><label for="loginTotpCode">Authenticator or recovery code</label><input id="loginTotpCode" name="totpCode" inputmode="text" autocomplete="one-time-code" maxlength="24" placeholder="Six-digit code or backup code"><p class="hint">Use a fresh authenticator code or one unused recovery code.</p></div>
 						<div class="remember"><label><input id="savePassword" type="checkbox"><span>Save password in this browser</span></label><p class="hint">Uses your browser password manager. This app never stores your plain-text password.</p></div>
 						<button class="primary" type="submit">Continue securely <span aria-hidden="true">→</span></button>
 						<p class="message" id="loginMessage" role="alert"></p>
 					</form>
-					<div class="google-signin" id="googleSignInSection" hidden>
-						<p class="google-divider">Or continue with</p>
-						<div id="googleSignInButton"></div>
-						<p class="hint">New Google accounts receive a confirmation email and need administrator approval.</p>
-						<p class="message" id="googleLoginMessage" role="status"></p>
-					</div>
 					<div class="auth-secondary-actions">
-						<button class="back-button" id="showAccountOptionsButton" type="button">More sign-in options</button>
 						<button class="back-button recovery" id="showRecoveryButton" type="button">Forgot your password? Recover it with a code</button>
 					</div>
-					<p class="server-note">Passwords and permissions are checked by the Node.js server. New viewer accounts need administrator approval.</p>
+					<p class="account-switch">New to Musicians World? <button type="button" data-auth-mode="signup">Create an account</button></p>
+					<p class="server-note">Every account uses authenticator verification. New member accounts require administrator approval.</p>
 				</section>
 
 				<section id="recoveryStep" hidden>
@@ -159,28 +87,45 @@
 				</section>
 
 				<section id="signupStep" hidden>
-					<p class="step-label"><span></span>New account</p>
+					<p class="step-label"><span></span>Join the community</p>
 					<h2>Create your account</h2>
-					<p class="intro">Request a viewer account with your email and a strong password. An administrator can approve it sooner; if no decision is made, it will be approved automatically after 24 hours.</p>
-					<form id="signupForm">
-						<div class="field"><label for="signupName">Full name</label><input id="signupName" name="name" autocomplete="name" maxlength="80" required></div>
-						<div class="field"><label for="signupEmail">Email</label><input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-						<div class="field"><label for="signupCountry">Country you’re joining from</label><select id="signupCountry" name="countryCode" autocomplete="country" required><option value="">Choose your country</option></select><p class="hint">Only administrators can see this registration detail.</p></div>
-						<div class="field"><label for="signupUsername">Username</label><input id="signupUsername" name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._]{3,32}" required></div>
-						<div class="field"><label for="signupPassword">Password</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required></div>
-						<button class="primary" type="submit">Submit access request <span aria-hidden="true">→</span></button>
-						<p class="message" id="signupMessage" role="alert"></p>
-					</form>
+					<p class="intro">Start with your email address. Next, add your profile details and choose a strong password.</p>
 					<div class="google-signin" id="googleSignupSection" hidden>
-						<p class="google-divider">Or request access with Google</p>
+						<p class="google-divider">Continue with Google</p>
 						<div id="googleSignupButton"></div>
-						<p class="hint">Your verified Google email will receive a confirmation. An administrator can approve your account sooner; otherwise it is approved automatically after 24 hours.</p>
+						<p class="hint">Your verified Google email will be used for your account. New accounts require administrator approval.</p>
 						<p class="message" id="googleSignupMessage" role="status"></p>
 					</div>
-					<button class="back-button" id="cancelSignupButton" type="button">← Back to sign in</button>
+					<div class="auth-divider"><span>or sign up with email</span></div>
+					<form id="signupForm" novalidate>
+						<div id="signupEmailStep">
+							<div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+							<button class="primary" id="signupContinueButton" type="button">Continue to account details <span aria-hidden="true">→</span></button>
+						</div>
+						<div id="signupDetailsStep" hidden>
+							<p class="auth-form-section-title">Your community profile</p>
+							<div class="field"><label for="signupName">Full name</label><input id="signupName" name="name" autocomplete="name" maxlength="80" required></div>
+							<div class="field"><label for="signupCountry">Country you’re joining from</label><select id="signupCountry" name="countryCode" autocomplete="country" required><option value="">Choose your country</option></select><p class="hint">Only administrators can see this registration detail.</p></div>
+							<div class="field"><label for="signupUsername">Username</label><input id="signupUsername" name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._]{3,32}" required><p class="hint">Use 3 to 32 letters, numbers, periods, or underscores.</p></div>
+							<p class="auth-form-section-title">Secure your account</p>
+							<div class="field"><label for="signupPassword">Password</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required><p class="hint">Use at least 12 characters. You will set up an authenticator before using your account.</p></div>
+							<button class="primary" type="submit">Request an account <span aria-hidden="true">→</span></button>
+							<button class="back-button" id="signupChangeEmailButton" type="button">← Change email address</button>
+						</div>
+						<p class="message" id="signupMessage" role="alert"></p>
+					</form>
+					<p class="account-switch">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
 				</section>
 			</div>
-			<nav class="auth-guide-links" aria-label="Community information"><a href="/info.html#about">About</a><a href="/info.html#how-it-works">How it works</a><a href="/info.html#opportunities">Opportunities</a><a href="/info.html#guidelines">Community guidelines</a><a href="/info.html#privacy">Privacy</a><a href="/info.html#help">Help &amp; FAQs</a></nav>
+
+			<section class="auth-features" aria-label="Explore Musicians World">
+				<article><span aria-hidden="true">◎</span><div><h2>Profiles and collaboration</h2><p>Meet musicians around the world, share ideas, and connect with collaborators.</p></div></article>
+				<article><span aria-hidden="true">♫</span><div><h2>Learn and listen</h2><p>Explore music-learning resources and discover music shared by the community.</p></div></article>
+				<article><span aria-hidden="true">↗</span><div><h2>Gigs and booking inquiries</h2><p>Find opportunities and send private, non-binding booking inquiries.</p></div></article>
+				<article><span aria-hidden="true">•••</span><div><h2>Chat and community</h2><p>Join conversations and build connections with music people worldwide.</p></div></article>
+			</section>
+			<nav class="auth-guide-links" aria-label="Community information"><a href="/info.html#terms">Terms</a><a href="/info.html#privacy">Privacy</a><a href="/info.html#guidelines">Community Guidelines</a><a href="/info.html#learning">Music learning</a><a href="/info.html#opportunities">Opportunities</a><a href="/info.html#help">Help</a></nav>
+			<p class="auth-footer-note">Music brings us closer. Keep your account protected and your community welcoming.</p>
 		</section>
 	</main>
 
@@ -269,6 +214,7 @@
 					<button class="community-tab active" id="feedTabButton" type="button" role="tab" aria-selected="true" aria-controls="feedTab" data-community-tab="feed"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>The scene</span></button>
 					<button class="community-tab" id="gigsTabButton" type="button" role="tab" aria-selected="false" aria-controls="gigsTab" data-community-tab="gigs"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h7"/></svg><span>Find a gig</span></button>
 					<button class="community-tab" id="musiciansTabButton" type="button" role="tab" aria-selected="false" aria-controls="musiciansTab" data-community-tab="musicians"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.5 2.5-5.5 6-5.5s5.5 2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.4.7 3.7 2.4 4 5"/></svg><span>Meet musicians</span></button>
+					<button class="community-tab" id="bookingRequestsTabButton" type="button" role="tab" aria-selected="false" aria-controls="bookingRequestsTab" data-community-tab="bookingRequests"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h8M8 17h4"/></svg><span>Booking inquiries</span></button>
 					<button class="community-tab" id="listenTabButton" type="button" role="tab" aria-selected="false" aria-controls="listenTab" data-community-tab="listen"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 20h-5"/></svg><span>Listen together</span></button>
 					<button class="community-tab" id="chatTabButton" type="button" role="tab" aria-selected="false" aria-controls="chatTab" data-community-tab="chat"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg><span>Chat rooms</span></button>
 					<button class="community-tab" id="marketplaceTabButton" type="button" role="tab" aria-selected="false" aria-controls="marketplaceTab" data-community-tab="marketplace"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3M9 13h6"/></svg><span>Instrument shop</span></button>
@@ -294,6 +240,13 @@
 					<div class="tab-intro"><p class="eyebrow">The world is your music scene</p><h3>Meet the musicians.</h3><p>Find your sound, your collaborators, and your people across the map.</p></div>
 					<details class="community-card profile-editor"><summary><span><strong>Set up your member profile</strong><small>Choose Viewer or a musician type, then tell the community about yourself.</small></span><span class="summary-arrow" aria-hidden="true">＋</span></summary><form id="musicianProfileForm" class="profile-form"><div class="profile-fields"><div class="field"><label for="profileMemberType">I am a</label><select id="profileMemberType" name="memberType"><option value="viewer">Viewer / music lover</option><option value="singer">Singer / vocalist</option><option value="instrumentalist">Instrumentalist</option><option value="seller">Instrument and gear seller</option></select></div><div class="field"><label for="profileLanguage">Page language</label><select id="profileLanguage" name="language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="sw">Kiswahili</option></select><p class="hint">Sets your preferred language and date formatting.</p></div><div class="field"><label for="profileAvatarPreset">Choose an avatar</label><select id="profileAvatarPreset" name="avatarPreset"><option value="guitar">Guitar</option><option value="microphone">Microphone</option><option value="drums">Drums</option><option value="keyboard">Keyboard</option><option value="notes">Music notes</option></select><div class="avatar-upload"><span class="avatar profile-avatar-preview" id="profileAvatarPreview" aria-hidden="true">🎸</span><label for="profileAvatarFile">Or upload a photo</label><input id="profileAvatarFile" name="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP up to 5 MB.</small><label class="inline-check"><input id="removeProfileAvatar" type="checkbox"> Remove uploaded photo</label></div></div><div class="field"><label for="profileLocation">Based in</label><input id="profileLocation" name="location" maxlength="120" placeholder="City, region or online"></div><div class="field"><label for="profileCountry">Country</label><input id="profileCountry" name="country" list="countryOptions" maxlength="120" placeholder="Select or enter your country"><datalist id="countryOptions"></datalist><p class="hint">Shown on your public musician profile. Use your detected country or enter another.</p></div><div class="field"><label for="profileInstruments">Instruments or role</label><input id="profileInstruments" name="instruments" maxlength="120" placeholder="Vocals, drums, producer…"></div><div class="field"><label for="profileGenres">Genres</label><input id="profileGenres" name="genres" maxlength="120" placeholder="Gospel, jazz, amapiano…"></div><div class="field"><label for="profileContactEmail">Public contact email <span class="optional">optional</span></label><input id="profileContactEmail" name="contactEmail" type="email" maxlength="254" placeholder="Leave blank to keep contact private"></div><div class="field profile-bio"><label for="profileBio">A little about your sound</label><textarea id="profileBio" name="bio" rows="3" maxlength="500" placeholder="What do you love to play? What are you hoping to make?"></textarea></div><div class="field profile-bio"><strong>Precise location is private unless you explicitly share it.</strong><p class="hint">If enabled below, your exact coordinates will be visible to signed-in community members. Do not share if you prefer to keep your location private.</p><button class="text-button" id="profileLocationButton" type="button">Use my current location</button><label class="inline-check"><input id="profileShareLocation" name="shareLocation" type="checkbox" value="true"> I explicitly agree to show my exact coordinates on my profile</label><input id="profileLatitude" name="latitude" type="hidden"><input id="profileLongitude" name="longitude" type="hidden"></div></div><div class="composer-actions"><p class="message" id="profileMessage" role="status"></p><button class="primary" type="submit">Save my profile</button></div></form></details>
 					<div class="people-heading"><h3>Musicians around the world</h3><label class="country-filter-label" for="musicianCountryFilter">Country<select id="musicianCountryFilter"><option value="">All countries</option></select></label><span class="request-count" id="musicianCount">0 musicians</span></div><div class="musician-grid" id="musicianGrid" aria-live="polite"><p class="community-empty">Loading musicians…</p></div>
+				</section>
+				<section class="community-tab-panel" id="bookingRequestsTab" role="tabpanel" aria-labelledby="bookingRequestsTabButton" hidden>
+					<div class="tab-intro"><p class="eyebrow">A first conversation, not a contract</p><h3>Booking inquiries.</h3><p>Send or respond to a private request about a possible performance or session. An interested response is not a confirmed booking, calendar reservation, or payment agreement.</p></div>
+					<div class="booking-layout">
+						<section class="community-card booking-form-card"><p class="eyebrow">Start a conversation</p><h3>Ask a musician about availability</h3><form id="bookingRequestForm"><div class="field"><label for="bookingRecipient">Musician</label><select id="bookingRecipient" name="recipientId" required><option value="">Choose a musician</option></select></div><div class="field"><label for="bookingEventType">What is the event?</label><select id="bookingEventType" name="eventType" required><option value="live-performance">Live performance</option><option value="wedding">Wedding</option><option value="worship">Worship service</option><option value="studio-session">Studio session</option><option value="other">Other event</option></select></div><div class="field"><label for="bookingEventDate">Possible date <span class="optional">optional</span></label><input id="bookingEventDate" name="eventDate" type="date"><p class="hint">Leave blank if the date is not confirmed.</p></div><div class="field"><label for="bookingLocation">Location or online</label><input id="bookingLocation" name="location" maxlength="120" placeholder="City, venue area, or online" required></div><div class="field"><label for="bookingMessage">Your inquiry</label><textarea id="bookingMessage" name="message" rows="4" maxlength="1200" placeholder="Share the style, expected time, and what you would like to discuss." required></textarea></div><button class="primary" type="submit">Send private inquiry</button><p class="message" id="bookingRequestMessage" role="status"></p></form></section>
+						<div class="booking-request-lists"><section class="community-card"><div class="card-heading"><div><p class="eyebrow">For your music</p><h3>Requests received</h3></div></div><div class="booking-request-list" id="bookingReceivedList" aria-live="polite"><p class="community-empty">Loading inquiries…</p></div></section><section class="community-card"><div class="card-heading"><div><p class="eyebrow">Your conversations</p><h3>Requests sent</h3></div></div><div class="booking-request-list" id="bookingSentList" aria-live="polite"><p class="community-empty">Loading inquiries…</p></div></section></div>
+					</div>
 				</section>
 				<section class="community-tab-panel" id="listenTab" role="tabpanel" aria-labelledby="listenTabButton" hidden>
 					<div class="tab-intro"><p class="eyebrow">The listening room</p><h3>Press play. Find your people.</h3><p>Share a public audio preview and discover what musicians around the world are making.</p></div>
@@ -437,6 +390,7 @@
 
 			<section class="account-services" id="accountServices" role="tabpanel" aria-labelledby="accountSettingsTab" hidden>
 				<header class="content-heading account-services-heading"><div><p class="eyebrow">Account settings</p><h2 id="accountServicesHeading">Your account tools</h2><p>Update your sign-in email, password, authenticator security, and digital signatures.</p></div></header>
+				<section class="security-required-notice" id="twoFactorRequiredNotice" role="alert" hidden><strong>Secure your account to continue</strong><p>Authenticator verification is required for every Musicians World account. Set it up below; community features unlock after setup and after you save your one-time recovery codes.</p></section>
 				<p class="directory-message" id="accountMessage" role="status"></p>
 				<section class="panel email-panel" aria-labelledby="emailHeading">
 					<div><h3 id="emailHeading">Email sign-in</h3><p>Add or update the email address for this account. Use it with your password instead of your username.</p></div>
@@ -453,7 +407,7 @@
 					</form>
 				</section>
 				<section class="panel security-panel" aria-labelledby="twoFactorHeading">
-					<div class="section-heading"><div><h3 id="twoFactorHeading">Two-step verification</h3><p>Add a time-based code from an authenticator app when you sign in. You’ll need your password and a fresh six-digit code.</p></div><span class="security-pill" id="twoFactorStatus">Checking status</span></div>
+					<div class="section-heading"><div><h3 id="twoFactorHeading">Required authenticator verification</h3><p>Every account must use an authenticator app at sign-in. Keep your one-time recovery codes somewhere private and separate from your device.</p></div><span class="security-pill" id="twoFactorStatus">Checking status</span></div>
 					<div id="twoFactorOff"><button class="primary security-action" id="beginTwoFactorButton" type="button">Set up authenticator</button></div>
 					<div id="twoFactorSetup" hidden>
 						<p class="hint">Add this account manually in your authenticator app, or open the setup link on a device with an authenticator installed. Keep the setup key private.</p>
@@ -461,9 +415,8 @@
 						<p><a id="twoFactorLink" href="#">Open authenticator setup</a></p>
 						<form id="enableTwoFactorForm" class="security-verify-form"><label for="enableTwoFactorCode">Enter the app’s six-digit code</label><input id="enableTwoFactorCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button class="text-button" type="submit">Verify and turn on</button></form>
 					</div>
-					<div id="twoFactorOn" hidden>
-						<form id="disableTwoFactorForm" class="security-verify-form"><label for="disableTwoFactorPassword">Confirm your password</label><input id="disableTwoFactorPassword" name="password" type="password" autocomplete="current-password" required><label for="disableTwoFactorCode">Current authenticator code</label><input id="disableTwoFactorCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button class="text-button" type="submit">Turn off two-step verification</button></form>
-					</div>
+					<div id="twoFactorOn" hidden><p class="hint" id="twoFactorRecoveryCount" role="status"></p><form id="regenerateRecoveryCodesForm" class="security-verify-form"><label for="recoveryCodesSecurityCode">Fresh authenticator code or unused recovery code</label><input id="recoveryCodesSecurityCode" name="totpCode" autocomplete="one-time-code" maxlength="24" required><button class="text-button" type="submit">Create new recovery codes</button></form></div>
+					<section class="recovery-codes-panel" id="recoveryCodesPanel" aria-labelledby="recoveryCodesTitle" hidden><div><h4 id="recoveryCodesTitle">Save your one-time recovery codes</h4><p>Each code works once. Anyone with these codes can sign in to your account, so keep them private.</p></div><ol id="recoveryCodesList" class="recovery-codes-list"></ol><div class="recovery-codes-actions"><button class="text-button" id="downloadRecoveryCodesButton" type="button">Download recovery codes</button><button class="primary" id="acknowledgeRecoveryCodesButton" type="button">I’ve saved my codes</button></div></section>
 					<p class="message" id="twoFactorMessage" role="status"></p>
 				</section>
 
@@ -478,7 +431,7 @@
 				</section>
 			</section>
 		</div>
-		<footer class="workspace-guide-footer"><span>Musicians World · A global home for music makers</span><nav aria-label="Community information"><a href="/info.html#about">About</a><a href="/info.html#opportunities">Opportunities</a><a href="/info.html#guidelines">Guidelines</a><a href="/info.html#privacy">Privacy</a><a href="/info.html#help">Help &amp; FAQs</a></nav></footer>
+		<footer class="workspace-guide-footer"><span>Musicians World · A global home for music makers</span><nav aria-label="Community information"><a href="/info.html#about">About</a><a href="/info.html#learning">Music learning</a><a href="/info.html#opportunities">Opportunities</a><a href="/info.html#guidelines">Guidelines</a><a href="/info.html#privacy">Privacy</a><a href="/info.html#help">Help &amp; FAQs</a></nav></footer>
 	</main>
 </body>
 </html>

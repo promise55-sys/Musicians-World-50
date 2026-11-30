@@ -200,6 +200,11 @@ if (!isOpenDesignPreview) {
 				location.replace('/?signin=1');
 				return;
 			}
+			if (state.user.role === 'admin') {
+				const mobile = window.matchMedia('(max-width: 900px)').matches;
+				location.replace(`/world.html?${mobile ? 'mobile=1&' : ''}view=admin`);
+				return;
+			}
 			updateIdentity(state.user);
 			try {
 				const profileResponse = await fetch('/api?action=community', { credentials: 'same-origin' });

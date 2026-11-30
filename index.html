@@ -7,18 +7,32 @@
 	<meta name="description" content="Musicians World is a global network for artists, collaborators, and gig discovery.">
 	<title>Musicians World | Global artist network</title>
 	<link rel="icon" type="image/svg+xml" href="/assets/musicians-world-profile.svg">
-	<link rel="stylesheet" href="style.css?v=44">
+	<link rel="stylesheet" href="style.css?v=46">
 	<script src="translations.js?v=13" defer></script>
-	<script src="app.js?v=52" defer></script>
+	<script src="app.js?v=55" defer></script>
 </head>
 <body>
 	<main class="auth-shell" id="loginView">
 		<section class="auth-side" aria-labelledby="welcomeTitle">
 			<header class="auth-welcome">
-				<a class="auth-brand" href="/" aria-label="Musicians World home"><span class="brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><span>Musicians World</span></a>
-				<p class="eyebrow">A global home for music makers</p>
-				<h1 id="welcomeTitle">Every sound finds its people.</h1>
-				<p>Meet musicians, learn together, share what you are listening to, and find new ways to make music across borders.</p>
+				<div class="auth-welcome-copy">
+					<a class="auth-brand" href="/" aria-label="Musicians World home"><span class="brand-mark"><img src="/assets/musicians-world-profile.svg" alt=""></span><span>Musicians World</span></a>
+					<p class="eyebrow">A global home for music makers</p>
+					<h1 id="welcomeTitle">Meet your people.<span>Make more music.</span></h1>
+					<p>Find collaborators, share works in progress, learn new skills, and discover opportunities with musicians around the world.</p>
+					<button class="auth-hero-cta" type="button" data-auth-mode="signup">Find your music community <span aria-hidden="true">→</span></button>
+				</div>
+				<div class="auth-network-art" aria-hidden="true">
+					<img class="auth-network-photo" src="/assets/mw-signin-photo.jpg" alt="">
+					<span class="auth-network-shade"></span>
+					<span class="auth-network-orbit auth-network-orbit-one"></span>
+					<span class="auth-network-orbit auth-network-orbit-two"></span>
+					<span class="auth-network-node auth-network-node-one">♪</span>
+					<span class="auth-network-node auth-network-node-two">♫</span>
+					<span class="auth-network-chip auth-network-chip-one"><strong>Collaborate</strong><small>Find your next sound</small></span>
+					<span class="auth-network-chip auth-network-chip-two"><strong>Learn together</strong><small>Grow your music skills</small></span>
+					<span class="auth-network-chip auth-network-chip-three"><strong>Discover gigs</strong><small>Take the next step</small></span>
+				</div>
 			</header>
 			<div class="auth-card" aria-live="polite">
 				<section id="setupStep" hidden>
@@ -139,16 +153,75 @@
 					<div class="world-date-card"><span class="status-icon" aria-hidden="true">◷</span><div><strong id="worldDate">Your local date</strong><span id="worldClock">--:--</span><small id="worldTimeZone">Local time</small><small id="worldCountry" role="status">Country: waiting for location permission</small><small id="seasonStatus" class="season-status" role="status" aria-live="polite">Current season</small></div></div>
 					<div class="weather-card"><span class="weather-symbol" id="weatherSymbol" aria-hidden="true">☁</span><div class="weather-reading"><strong id="weatherTemperature">—°</strong><span id="weatherDescription">Local weather</span><small id="weatherPlace">Location not set</small></div><button class="weather-location-button" id="weatherLocationButton" type="button">Use my location</button><p class="weather-message" id="weatherMessage" role="status"></p><details class="weather-search"><summary>Choose a place</summary><form id="weatherSearchForm"><input id="weatherPlaceSearch" name="place" maxlength="100" placeholder="Search city or country" aria-label="Search a city or country" required><button type="submit">Show weather</button></form></details><a class="weather-attribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a></div>
 				</section>
-				<div class="session-actions"><span class="role-badge" id="roleBadge"></span><label class="header-language"><span class="sr-only">Page language</span><select id="headerLanguage" aria-label="Choose page language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="pt">PT</option><option value="sw">SW</option></select></label><button class="text-button" id="accountNavButton" type="button" data-scroll-target="accountServices">Account</button><a class="text-button" href="/dashboard.html">Creator dashboard</a><button class="text-button admin-nav-button" id="adminNavButton" type="button" data-scroll-target="adminDashboard" hidden>Admin tools</button><a class="text-button" href="/info.html#help">Help &amp; guide</a><a class="text-button" id="worldOpenLink" href="/world.html" target="_blank" rel="noopener noreferrer">Open Musicians World ↗</a><button class="text-button" id="logoutButton" type="button">Sign out</button></div>
+				<div class="session-actions"><span class="role-badge" id="roleBadge"></span><label class="header-language"><span class="sr-only">Page language</span><select id="headerLanguage" aria-label="Choose page language"><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="pt">PT</option><option value="sw">SW</option></select></label><button class="text-button" id="accountNavButton" type="button" data-scroll-target="accountServices">Account</button><a class="text-button" href="/dashboard.html">Creator dashboard</a><a class="text-button admin-nav-button" id="adminNavButton" href="/world.html?view=admin" hidden>Admin dashboard</a><a class="text-button" href="/info.html#help">Help &amp; guide</a><a class="text-button" id="worldOpenLink" href="/world.html" target="_blank" rel="noopener noreferrer">Open Musicians World ↗</a><button class="text-button" id="logoutButton" type="button">Sign out</button></div>
 			</div>
 		</header>
 		<div class="content">
 			<nav class="workspace-tabs" aria-label="Dashboard sections" role="tablist">
+				<button class="workspace-tab" id="exploreDashboardTab" type="button" role="tab" aria-selected="false" aria-controls="exploreDashboard" data-dashboard-tab="exploreDashboard"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg><span>Explore</span></button>
 				<button class="workspace-tab" id="communityDashboardTab" type="button" role="tab" aria-selected="false" aria-controls="community" data-dashboard-tab="community"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Musicians World</span></button>
 				<button class="workspace-tab active" id="personalDashboardTab" type="button" role="tab" aria-selected="true" aria-controls="userDashboard" data-dashboard-tab="userDashboard"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>My dashboard</span></button>
+				<button class="workspace-tab" id="learningDashboardTab" type="button" role="tab" aria-selected="false" aria-controls="learningDashboard" data-dashboard-tab="learningDashboard"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22.5z"/><path d="M4 5.5v17M8 7h8M8 11h7"/></svg><span>Learn &amp; resources</span></button>
 				<button class="workspace-tab" id="accountSettingsTab" type="button" role="tab" aria-selected="false" aria-controls="accountServices" data-dashboard-tab="accountServices"><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 2.8-6 7-6s6.5 2 7 6"/></svg><span>My account</span></button>
-				<button class="workspace-tab admin-workspace-tab" id="adminAccountsTab" type="button" role="tab" aria-selected="false" aria-controls="adminDashboard" data-dashboard-tab="adminDashboard" hidden><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg><span>Account details</span></button>
+				<button class="workspace-tab admin-workspace-tab" id="adminAccountsTab" type="button" role="tab" aria-selected="false" aria-controls="adminDashboard" data-dashboard-tab="adminDashboard" hidden><svg class="section-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg><span>Admin dashboard</span></button>
 			</nav>
+			<section class="explore-page" id="exploreDashboard" role="tabpanel" aria-labelledby="exploreDashboardTab" hidden>
+				<header class="explore-hero">
+					<div><p class="eyebrow">Your music world, in one place</p><h2>Explore what moves you.</h2><p>Find new sounds, people to create with, places to play, gear, and practical music learning.</p></div>
+					<label class="explore-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search music and community features</span><input id="exploreSearch" type="search" placeholder="Search music, musicians, gigs, learning…" autocomplete="off"></label>
+				</header>
+				<section class="explore-metrics" aria-label="Community activity">
+					<article><span>Community tracks</span><strong id="exploreTrackCount">—</strong><small>Listen to member releases</small></article>
+					<article><span>Musicians</span><strong id="exploreMusicianCount">—</strong><small>Find collaborators</small></article>
+					<article><span>Open opportunities</span><strong id="exploreGigCount">—</strong><small>Discover your next stage</small></article>
+				</section>
+				<div class="explore-toolbar">
+					<div class="explore-filters" role="group" aria-label="Filter explore categories">
+						<button class="active" type="button" data-explore-filter="all" aria-pressed="true">Everything</button>
+						<button type="button" data-explore-filter="music" aria-pressed="false">Music</button>
+						<button type="button" data-explore-filter="people" aria-pressed="false">People</button>
+						<button type="button" data-explore-filter="opportunities" aria-pressed="false">Opportunities</button>
+						<button type="button" data-explore-filter="learning" aria-pressed="false">Learning</button>
+						<button type="button" data-explore-filter="gear" aria-pressed="false">Gear</button>
+					</div>
+					<p id="exploreResultCount" role="status" aria-live="polite"></p>
+				</div>
+				<div class="explore-card-grid" id="exploreCardGrid">
+					<article class="explore-card" data-explore-category="music"><span class="explore-card-icon" aria-hidden="true">♫</span><p class="eyebrow">Listen &amp; share</p><h3>Hear what the community is making</h3><p>Discover member tracks and videos, share a preview of your own, and trade thoughtful feedback.</p><button class="text-button" type="button" data-open-community-tab="listen">Open listening room <span aria-hidden="true">→</span></button></article>
+					<article class="explore-card" data-explore-category="people"><span class="explore-card-icon" aria-hidden="true">◎</span><p class="eyebrow">Find your people</p><h3>Meet musicians around the world</h3><p>Browse artist profiles by location, instruments, and genres. Send a private booking inquiry when it fits.</p><button class="text-button" type="button" data-open-community-tab="musicians">Discover musicians <span aria-hidden="true">→</span></button></article>
+					<article class="explore-card" data-explore-category="opportunities"><span class="explore-card-icon" aria-hidden="true">✳</span><p class="eyebrow">Gigs &amp; collaboration</p><h3>Find a stage or a creative partner</h3><p>Explore performances, auditions, sessions, lessons, festivals, and collaboration calls.</p><button class="text-button" type="button" data-open-community-tab="gigs">Browse opportunities <span aria-hidden="true">→</span></button></article>
+					<article class="explore-card" data-explore-category="learning"><span class="explore-card-icon" aria-hidden="true">⌁</span><p class="eyebrow">Learn &amp; grow</p><h3>Build your skills one session at a time</h3><p>Find practical starting points for practice, songwriting, recording, performance, and music business.</p><button class="text-button" type="button" data-open-dashboard-view="learning">Open learning hub <span aria-hidden="true">→</span></button></article>
+					<article class="explore-card" data-explore-category="gear"><span class="explore-card-icon" aria-hidden="true">♬</span><p class="eyebrow">Instruments &amp; gear</p><h3>Browse the community instrument shop</h3><p>Explore instruments and music gear listed by members, or share equipment you no longer need.</p><button class="text-button" type="button" data-open-community-tab="marketplace">Visit the instrument shop <span aria-hidden="true">→</span></button></article>
+					<article class="explore-card" data-explore-category="people"><span class="explore-card-icon" aria-hidden="true">◌</span><p class="eyebrow">Conversation</p><h3>Join a music community chat</h3><p>Meet other members in topic rooms and private messages. Joining chat is optional.</p><button class="text-button" type="button" data-open-community-tab="chat">Explore chat rooms <span aria-hidden="true">→</span></button></article>
+				</div>
+				<p class="explore-empty" id="exploreEmpty" hidden>No sections match that search. Try another word or choose Everything.</p>
+			</section>
+			<section class="learning-hub" id="learningDashboard" role="tabpanel" aria-labelledby="learningDashboardTab" hidden>
+				<header class="learning-hub-heading"><div><p class="eyebrow">Learn, practise, make music</p><h2>Music learning &amp; resources</h2><p>Practical lessons and trusted tools for developing your craft, making recordings, performing, and working well with other musicians.</p></div><a class="dashboard-primary-action" href="/info.html#learning">Open the learning guide <span aria-hidden="true">↗</span></a></header>
+				<div class="learning-hub-toolbar">
+					<label class="learning-hub-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search learning resources</span><input id="workspaceLearningSearch" type="search" placeholder="Search practice, theory, production…" autocomplete="off"></label>
+					<div class="learning-resource-filters" role="group" aria-label="Filter learning resources">
+						<button class="active" type="button" data-learning-resource-filter="all" aria-pressed="true">All</button>
+						<button type="button" data-learning-resource-filter="practice" aria-pressed="false">Practice</button>
+						<button type="button" data-learning-resource-filter="theory" aria-pressed="false">Theory</button>
+						<button type="button" data-learning-resource-filter="songwriting" aria-pressed="false">Songwriting</button>
+						<button type="button" data-learning-resource-filter="production" aria-pressed="false">Production</button>
+						<button type="button" data-learning-resource-filter="performance" aria-pressed="false">Performance</button>
+						<button type="button" data-learning-resource-filter="business" aria-pressed="false">Rights &amp; business</button>
+					</div>
+					<p id="learningResourceCount" role="status" aria-live="polite"></p>
+				</div>
+				<div class="learning-resource-grid" id="workspaceLearningResources">
+					<article class="learning-resource-card" data-learning-resource-category="practice"><span class="resource-number">01</span><p class="eyebrow">Practice</p><h3>Make practice more focused</h3><p>Pick one goal, work slowly on a short section, and finish by playing something you enjoy. Track one small win each session.</p><button class="text-button" type="button" data-open-community-tab="listen">Try a listening session <span aria-hidden="true">→</span></button></article>
+					<article class="learning-resource-card" data-learning-resource-category="theory"><span class="resource-number">02</span><p class="eyebrow">Theory &amp; ear training</p><h3>Train your musical ear</h3><p>Explore notes, intervals, chords, and rhythm with interactive exercises from MusicTheory.net.</p><a class="text-button" href="https://www.musictheory.net/lessons" target="_blank" rel="noopener noreferrer">Open theory lessons <span aria-hidden="true">↗</span></a></article>
+					<article class="learning-resource-card" data-learning-resource-category="songwriting"><span class="resource-number">03</span><p class="eyebrow">Songwriting</p><h3>Turn a small idea into a song</h3><p>Save a melody or lyric, build a repeated section, then add a contrasting idea. Keep notes on co-writers and credits.</p><a class="text-button" href="https://online.berklee.edu/takenote/" target="_blank" rel="noopener noreferrer">Explore songwriting articles <span aria-hidden="true">↗</span></a></article>
+					<article class="learning-resource-card" data-learning-resource-category="production"><span class="resource-number">04</span><p class="eyebrow">Production</p><h3>Learn the building blocks of a track</h3><p>Experiment with beats, bass, chords, and melody in a free interactive music-making introduction.</p><a class="text-button" href="https://learningmusic.ableton.com/" target="_blank" rel="noopener noreferrer">Start making music <span aria-hidden="true">↗</span></a></article>
+					<article class="learning-resource-card" data-learning-resource-category="performance"><span class="resource-number">05</span><p class="eyebrow">Performance</p><h3>Prepare for your next stage</h3><p>Rehearse your set in order, confirm timing and equipment, and make a backup plan for essential gear.</p><button class="text-button" type="button" data-open-community-tab="gigs">Find opportunities <span aria-hidden="true">→</span></button></article>
+					<article class="learning-resource-card" data-learning-resource-category="business"><span class="resource-number">06</span><p class="eyebrow">Rights &amp; collaboration</p><h3>Share music with care</h3><p>Agree on ownership and credits with collaborators, and check permissions before sharing samples, recordings, or artwork.</p><a class="text-button" href="https://creativecommons.org/share-your-work/cclicenses/" target="_blank" rel="noopener noreferrer">Understand Creative Commons licences <span aria-hidden="true">↗</span></a></article>
+				</div>
+				<p class="learning-resource-empty" id="learningResourceEmpty" hidden>No resources match that search. Try another word or choose All.</p>
+				<p class="learning-hub-note"><strong>Keep learning safely:</strong> External resources have their own terms and availability. Confirm rights and professional advice for your location before publishing or entering agreements.</p>
+			</section>
 			<section class="community" id="community" role="tabpanel" aria-labelledby="communityDashboardTab" aria-label="Musicians World community" hidden>
 				<header class="community-hero" id="communityHeroCarousel" role="region" aria-roledescription="carousel" aria-label="Community highlights">
 					<div class="hero-carousel-track">
@@ -289,7 +362,13 @@
 			<dialog class="marketplace-checkout-dialog" id="marketplaceCheckoutDialog" aria-labelledby="marketplaceCheckoutTitle"><form id="marketplaceCheckoutForm"><p class="eyebrow">Secure checkout</p><h2 id="marketplaceCheckoutTitle">Arrange delivery</h2><p id="marketplaceCheckoutItem"></p><input id="checkoutListingId" name="listingId" type="hidden"><div class="field"><label for="checkoutBuyerName">Full name</label><input id="checkoutBuyerName" name="buyerName" autocomplete="name" maxlength="80" required></div><div class="field"><label for="checkoutBuyerEmail">Email</label><input id="checkoutBuyerEmail" name="buyerEmail" type="email" autocomplete="email" maxlength="254" required></div><div class="field"><label for="checkoutBuyerPhone">Phone</label><input id="checkoutBuyerPhone" name="buyerPhone" type="tel" autocomplete="tel" maxlength="40" required></div><div class="field"><label for="checkoutDeliveryAddress">Delivery address</label><textarea id="checkoutDeliveryAddress" name="deliveryAddress" rows="3" maxlength="500" autocomplete="street-address" required></textarea></div><div class="field"><label for="checkoutQuantity">Quantity</label><input id="checkoutQuantity" name="quantity" type="number" min="1" max="20" value="1" required></div><div class="field"><label for="checkoutDeliveryNote">Delivery note <span class="optional">optional</span></label><textarea id="checkoutDeliveryNote" name="deliveryNote" rows="2" maxlength="300"></textarea></div><p class="message" id="marketplaceCheckoutMessage" role="status"></p><div class="dialog-actions"><button type="button" class="text-button" id="cancelMarketplaceCheckout">Cancel</button><button type="submit" class="primary">Continue to Paystack</button></div></form></dialog>
 			<dialog class="marketplace-checkout-dialog member-dashboard-dialog" id="memberDashboardDialog" aria-labelledby="memberDashboardTitle"><div class="member-dashboard-preview-header"><div><p class="eyebrow">Read-only dashboard</p><h2 id="memberDashboardTitle">Member dashboard</h2></div><button class="text-button" type="button" id="closeMemberDashboardButton">Close</button></div><p class="message" id="memberDashboardPreviewMessage" role="status"></p><div id="memberDashboardPreviewContent"></div></dialog>
 			<section id="adminDashboard" role="tabpanel" aria-labelledby="adminAccountsTab" hidden>
-			<header class="content-heading"><div><p class="eyebrow">Admin only</p><h2>Admin account details</h2><p>Approve members, add accounts, change roles, delete or restore accounts, export the directory, and manage backups. Admins only.</p></div><span class="dashboard-date" id="dashboardDate"></span></header>
+			<header class="content-heading"><div><p class="eyebrow">Admin only · Two-factor protected</p><h2>Admin dashboard</h2><p>Review access requests, manage member accounts, restore archived accounts, and check backup status.</p></div><span class="dashboard-date" id="dashboardDate"></span></header>
+			<nav class="admin-dashboard-shortcuts" aria-label="Admin dashboard shortcuts">
+				<a href="#approvalsPanel"><span class="admin-shortcut-icon" aria-hidden="true">✓</span><span><strong>Access requests</strong><small>Review new members</small></span><span class="admin-shortcut-arrow" aria-hidden="true">→</span></a>
+				<a href="#adminDirectoryHeading"><span class="admin-shortcut-icon" aria-hidden="true">♙</span><span><strong>Accounts &amp; roles</strong><small>Manage the directory</small></span><span class="admin-shortcut-arrow" aria-hidden="true">→</span></a>
+				<a href="#deletedPanel"><span class="admin-shortcut-icon" aria-hidden="true">↶</span><span><strong>Deleted accounts</strong><small>Restore an account</small></span><span class="admin-shortcut-arrow" aria-hidden="true">→</span></a>
+				<a href="#backupPanel"><span class="admin-shortcut-icon" aria-hidden="true">▣</span><span><strong>Backups</strong><small>View backup status</small></span><span class="admin-shortcut-arrow" aria-hidden="true">→</span></a>
+			</nav>
 
 			<section class="panel admin-profile-panel" aria-labelledby="adminProfileHeading">
 				<div><p class="eyebrow">Public profile</p><h3 id="adminProfileHeading">Admin profile</h3><p>Your chosen public name, photo, and short introduction appear across the community. Your account name stays private.</p><p class="admin-presence"><span class="admin-presence-indicator" aria-hidden="true"></span><strong>Active online</strong><span>Local time</span><time id="adminCurrentTime" aria-label="Current local time"></time></p></div>
@@ -325,7 +404,7 @@
 				<p class="message" id="approvalMessage" role="status"></p>
 			</section>
 
-			<div class="admin-directory-heading"><div><h3>Manage accounts and roles</h3><p>Review country flags, account details, roles, and sign-in history. Open a read-only dashboard snapshot for any member.</p></div><div class="admin-directory-actions"><button class="review-button" id="exportUsersButton" type="button">Export directory</button></div></div><div class="directory-wrap"><table class="directory"><thead><tr><th>Team member</th><th>Username / email</th><th>Country joined from</th><th>Role / type</th><th>Joined</th><th>Last sign-in</th><th>Last sign-out</th><th>Access</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+			<div class="admin-directory-heading" id="adminDirectoryHeading"><div><h3>Manage accounts and roles</h3><p>Review country flags, account details, roles, and sign-in history. Open a read-only dashboard snapshot for any member.</p></div><div class="admin-directory-actions"><button class="review-button" id="exportUsersButton" type="button">Export directory</button></div></div><div class="directory-wrap"><table class="directory"><thead><tr><th>Team member</th><th>Username / email</th><th>Country joined from</th><th>Role / type</th><th>Joined</th><th>Last sign-in</th><th>Last sign-out</th><th>Access</th></tr></thead><tbody id="staffRows"></tbody></table></div>
 			<p class="directory-message" id="directoryMessage" role="status"></p>
 			<section class="panel activity-panel" id="adminActivityPanel" aria-labelledby="activityHeading"><div class="approvals-heading"><div><span class="eyebrow">Account history</span><h3 id="activityHeading">Recent sign-ins and sign-outs</h3><p>Explicit sign-in and sign-out actions for approved accounts.</p></div><button class="review-button" id="refreshActivityButton" type="button">Refresh</button></div><div class="directory-wrap"><table class="directory"><thead><tr><th>Member</th><th>Username</th><th>Activity</th><th>Date and time</th></tr></thead><tbody id="activityRows"></tbody></table></div><p class="message" id="activityMessage" role="status"></p></section>
 
@@ -344,7 +423,7 @@
 
 			<section class="panel deleted-panel" id="deletedPanel" aria-labelledby="deletedHeading">
 				<div class="approvals-heading">
-					<div><span class="eyebrow">Archive</span><h3 id="deletedHeading">Deleted accounts</h3><p>Permanent record of every account removed by an administrator.</p></div>
+					<div><span class="eyebrow">Archive</span><h3 id="deletedHeading">Deleted accounts</h3><p>Accounts are archived so an administrator can restore them later.</p></div>
 					<span class="request-count" id="deletedCount">0 records</span>
 				</div>
 				<div class="directory-wrap"><table class="directory" id="deletedTable">
@@ -356,13 +435,15 @@
 
 			<section class="panel backup-panel" id="backupPanel" aria-labelledby="backupHeading">
 				<div class="approvals-heading">
-					<div><span class="eyebrow">System</span><h3 id="backupHeading">Backup &amp; restore</h3><p>Create an encrypted backup now, or restore configuration keys from a previous backup. <strong>Restore does not change user data.</strong></p></div>
-					<button class="review-button approve" id="manualBackupButton" type="button">Back up now</button>
+					<div><span class="eyebrow">System</span><h3 id="backupHeading">Backup &amp; restore</h3><p>Create an encrypted local backup, or restore the security pepper from a previous backup. <strong>This configuration restore does not change user data.</strong></p></div>
+					<button class="review-button approve" id="manualBackupButton" type="button" hidden>Back up now</button>
 				</div>
 				<p class="message" id="backupMessage" role="status"></p>
+				<p class="backup-policy-note" id="localBackupNote" hidden>Local SQLite backups are encrypted automatically after database changes and at least every 24 hours, with 7-day retention. The button above creates an immediate backup.</p>
+				<p class="backup-policy-note" id="remoteBackupNote" hidden>Database: <strong id="remoteBackupProviderName">your remote database provider</strong>. Configure and verify full database snapshots and recovery in the provider console; this app cannot trigger or verify remote backups. <a id="backupProviderLink" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" hidden>Open Supabase dashboard</a>.<br>Individual deleted accounts can still be restored from the Deleted accounts section.</p>
 				<div class="directory-wrap" id="backupListWrap">
 					<table class="directory" id="backupTable">
-						<thead><tr><th>Date</th><th>File</th><th>Size</th><th>Restore config</th></tr></thead>
+						<thead><tr><th>Date</th><th>File</th><th>Size</th><th>Restore pepper key</th></tr></thead>
 						<tbody id="backupRows"></tbody>
 					</table>
 				</div>
@@ -373,7 +454,7 @@
 			<section id="userDashboard" role="tabpanel" aria-labelledby="personalDashboardTab">
 				<section class="dashboard-hero" aria-labelledby="personalDashboardHeading">
 					<div class="dashboard-orb dashboard-orb-one" aria-hidden="true"></div><div class="dashboard-orb dashboard-orb-two" aria-hidden="true"></div>
-					<div class="dashboard-hero-copy"><p class="dashboard-kicker"><span></span><span id="personalDashboardEyebrow">Musician workspace</span></p><h2 id="personalDashboardHeading">Welcome back, <span id="dashboardGreetingName">creator</span>.</h2><p id="personalDashboardDescription">Your next collaboration, conversation, or great idea starts here.</p><div class="dashboard-hero-actions"><button class="dashboard-primary-action" type="button" data-open-community-tab="feed">Explore the community <span aria-hidden="true">→</span></button><button class="dashboard-secondary-action" type="button" data-scroll-target="accountServices">Account settings</button></div></div>
+					<div class="dashboard-hero-copy"><p class="dashboard-kicker"><span></span><span id="personalDashboardEyebrow">Musician workspace</span></p><h2 id="personalDashboardHeading">Welcome back, <span id="dashboardGreetingName">creator</span>.</h2><p id="personalDashboardDescription">Your next collaboration, conversation, or great idea starts here.</p><div class="dashboard-hero-actions"><button class="dashboard-primary-action" type="button" data-open-dashboard-view="explore">Explore music <span aria-hidden="true">→</span></button><button class="dashboard-secondary-action" type="button" data-open-dashboard-view="learning">Learn &amp; resources</button></div></div>
 					<div class="dashboard-art" aria-hidden="true"><span class="dashboard-orbit orbit-large"></span><span class="dashboard-orbit orbit-small"></span><span class="dashboard-record"><i></i><b></b></span><span class="dashboard-note note-a">♪</span><span class="dashboard-note note-b">✦</span></div>
 				</section>
 				<section class="dashboard-stats" aria-label="Your account summary">

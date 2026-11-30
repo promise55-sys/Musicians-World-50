@@ -54,6 +54,7 @@ function setPreferredLanguage(language) {
 		const select = byId(id);
 		if (select) select.value = selected;
 	}
+
 	localizeCountryOptions();
 }
 
@@ -813,7 +814,11 @@ function openWorkspace(user) {
 	byId('roleBadge').textContent = roleLabel(user.role);
 	byId('roleBadge').title = user.role === 'admin' ? 'Community member and community administrator' : user.role === 'staff' ? 'Community member and staff' : 'Community member';
 	byId('roleDescription').textContent = user.role === 'admin' ? 'Member access plus community and account administration.' : user.role === 'staff' ? 'Staff access with full musician community participation.' : 'Member access: discover, share, listen, and connect.';
-	byId('adminNavButton').hidden = user.role !== 'admin' || !user.twoFactorEnabled;
+	const adminNavButton = byId('adminNavButton');
+	if (adminNavButton) {
+		adminNavButton.href = buildWorkspaceUrl({ view: 'admin' }, mobileMode);
+		adminNavButton.hidden = user.role !== 'admin' || !user.twoFactorEnabled;
+	}
 	byId('adminAccountsTab').hidden = user.role !== 'admin';
 	byId('community').before(byId('userDashboard'));
 	byId('adminTools').hidden = user.role !== 'admin';
@@ -841,7 +846,15 @@ function openWorkspace(user) {
 	const route = readWorkspaceRoute(dashboardParams);
 	const requestedView = route.view;
 	const paymentReturn = dashboardParams.get('marketplace') === 'payment';
-	selectDashboardTab(!user.twoFactorEnabled ? 'accountServices' : requestedView === 'community' || paymentReturn ? 'community' : requestedView === 'account' ? 'accountServices' : 'userDashboard');
+	const defaultDashboard = user.role === 'admin' ? 'adminDashboard' : 'userDashboard';
+	const requestedDashboard = {
+		account: 'accountServices',
+		admin: 'adminDashboard',
+		community: 'community',
+		explore: 'exploreDashboard',
+		learning: 'learningDashboard',
+	}[requestedView];
+	selectDashboardTab(!user.twoFactorEnabled ? 'accountServices' : paymentReturn ? 'community' : requestedDashboard || defaultDashboard);
 	const requestedCommunityTab = route.tab || (paymentReturn ? 'marketplace' : '');
 	if (user.twoFactorEnabled && ['feed', 'gigs', 'musicians', 'bookingRequests', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedCommunityTab)) {
 		selectCommunityTab(requestedCommunityTab);
@@ -886,7 +899,7 @@ document.addEventListener('visibilitychange', () => {
 
 function readWorkspaceRoute(params) {
 	const requestedView = params.get('view') || params.get('nextView');
-	const view = ['dashboard', 'community', 'account'].includes(requestedView) ? requestedView : 'dashboard';
+	const view = ['dashboard', 'community', 'account', 'admin', 'explore', 'learning'].includes(requestedView) ? requestedView : 'dashboard';
 	const requestedTab = params.get('tab') || params.get('nextTab');
 	const tab = ['feed', 'gigs', 'musicians', 'bookingRequests', 'listen', 'chat', 'marketplace', 'aboutAdmin'].includes(requestedTab) ? requestedTab : '';
 	return { view, tab: view === 'community' ? tab : '' };
@@ -1086,7 +1099,7 @@ function selectCommunityTab(name) {
 }
 
 function selectDashboardTab(name) {
-	const panels = ['community', 'userDashboard', 'accountServices', 'adminDashboard'];
+	const panels = ['exploreDashboard', 'community', 'userDashboard', 'learningDashboard', 'accountServices', 'adminDashboard'];
 	const allowed = panels.includes(name) && (name !== 'adminDashboard' || currentAccount?.role === 'admin');
 	const selectedPanel = !currentAccount?.twoFactorEnabled || recoveryCodeAcknowledgementPending
 		? 'accountServices'
@@ -1099,6 +1112,18 @@ function selectDashboardTab(name) {
 	for (const panelId of panels) {
 		const panel = byId(panelId);
 		if (panel) panel.hidden = panelId !== selectedPanel;
+	}
+}
+
+function updateExploreMetrics() {
+	const metrics = [
+		['exploreTrackCount', communityData.tracks],
+		['exploreMusicianCount', communityData.musicians],
+		['exploreGigCount', communityData.gigs],
+	];
+	for (const [id, items] of metrics) {
+		const element = byId(id);
+		if (element) element.textContent = Array.isArray(items) ? items.length.toLocaleString() : '0';
 	}
 }
 
@@ -1443,6 +1468,7 @@ function renderBookingRequests() {
 async function loadCommunity() {
 	try {
 		communityData = await request('community', 'GET');
+		updateExploreMetrics();
 		updateMemberDashboard(communityData.user || currentAccount, communityData.profile);
 		if (communityData.profile?.language) {
 			if (languageChosenBeforeSignIn && currentAccount) {
@@ -1482,6 +1508,10 @@ async function loadCommunity() {
 		}
 		byId('featuredGigCount').textContent = 'Unavailable';
 		byId('featuredMusicianCount').textContent = 'Unavailable';
+		for (const id of ['exploreTrackCount', 'exploreMusicianCount', 'exploreGigCount']) {
+			const element = byId(id);
+			if (element) element.textContent = 'Unavailable';
+		}
 	}
 }
 
@@ -2634,6 +2664,76 @@ document.querySelectorAll('[data-dashboard-tab]').forEach((button) => {
 	button.addEventListener('click', () => selectDashboardTab(button.dataset.dashboardTab));
 });
 
+document.querySelectorAll('[data-open-dashboard-view]').forEach((button) => {
+	button.addEventListener('click', () => {
+		const view = button.dataset.openDashboardView;
+		const panel = view === 'learning' ? 'learningDashboard' : view === 'explore' ? 'exploreDashboard' : '';
+		if (panel) selectDashboardTab(panel);
+	});
+});
+
+function filterExploreCards() {
+	const search = byId('exploreSearch');
+	const cards = Array.from(document.querySelectorAll('#exploreCardGrid [data-explore-category]'));
+	const selected = document.querySelector('[data-explore-filter].active')?.dataset.exploreFilter || 'all';
+	const query = search?.value.trim().toLocaleLowerCase() || '';
+	let visibleCount = 0;
+	for (const card of cards) {
+		const matchesCategory = selected === 'all' || card.dataset.exploreCategory === selected;
+		const matchesQuery = !query || card.textContent.toLocaleLowerCase().includes(query);
+		card.hidden = !(matchesCategory && matchesQuery);
+		if (!card.hidden) visibleCount += 1;
+	}
+	const count = byId('exploreResultCount');
+	if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? 'section' : 'sections'}`;
+	const empty = byId('exploreEmpty');
+	if (empty) empty.hidden = visibleCount > 0;
+}
+
+byId('exploreSearch')?.addEventListener('input', filterExploreCards);
+document.querySelectorAll('[data-explore-filter]').forEach((button) => {
+	button.addEventListener('click', () => {
+		for (const filter of document.querySelectorAll('[data-explore-filter]')) {
+			const selected = filter === button;
+			filter.classList.toggle('active', selected);
+			filter.setAttribute('aria-pressed', String(selected));
+		}
+		filterExploreCards();
+	});
+});
+filterExploreCards();
+
+function filterWorkspaceLearningResources() {
+	const search = byId('workspaceLearningSearch');
+	const cards = Array.from(document.querySelectorAll('#workspaceLearningResources [data-learning-resource-category]'));
+	const selected = document.querySelector('[data-learning-resource-filter].active')?.dataset.learningResourceFilter || 'all';
+	const query = search?.value.trim().toLocaleLowerCase() || '';
+	let visibleCount = 0;
+	for (const card of cards) {
+		const matchesCategory = selected === 'all' || card.dataset.learningResourceCategory === selected;
+		const matchesQuery = !query || card.textContent.toLocaleLowerCase().includes(query);
+		card.hidden = !(matchesCategory && matchesQuery);
+		if (!card.hidden) visibleCount += 1;
+	}
+	const count = byId('learningResourceCount');
+	if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? 'resource' : 'resources'}`;
+	const empty = byId('learningResourceEmpty');
+	if (empty) empty.hidden = visibleCount > 0;
+}
+
+byId('workspaceLearningSearch')?.addEventListener('input', filterWorkspaceLearningResources);
+document.querySelectorAll('[data-learning-resource-filter]').forEach((button) => {
+	button.addEventListener('click', () => {
+		for (const filter of document.querySelectorAll('[data-learning-resource-filter]')) {
+			const selected = filter === button;
+			filter.classList.toggle('active', selected);
+			filter.setAttribute('aria-pressed', String(selected));
+		}
+		filterWorkspaceLearningResources();
+	});
+});
+filterWorkspaceLearningResources();
+
 byId('trackShareForm')?.addEventListener('submit', async (event) => {
 	event.preventDefault();
 	const form = event.currentTarget;
@@ -3603,11 +3703,12 @@ byId('beginTwoFactorButton')?.addEventListener('click', async (event) => {
 
 byId('enableTwoFactorForm')?.addEventListener('submit', async (event) => {
 	event.preventDefault();
+	const form = event.currentTarget;
 	try {
-		const result = await request('enable-two-factor', 'POST', formValues(event.currentTarget));
+		const result = await request('enable-two-factor', 'POST', formValues(form));
 		currentAccount = { ...currentAccount, twoFactorEnabled: true };
 		setTwoFactorState(true, result.recoveryCodes.length);
-		event.currentTarget.reset();
+		form.reset();
 		showMessage('twoFactorMessage', result.message, true);
 		showRecoveryCodes(result.recoveryCodes, true);
 	} catch (error) { showMessage('twoFactorMessage', error.message); }
@@ -3615,9 +3716,10 @@ byId('enableTwoFactorForm')?.addEventListener('submit', async (event) => {
 
 byId('regenerateRecoveryCodesForm')?.addEventListener('submit', async (event) => {
 	event.preventDefault();
+	const form = event.currentTarget;
 	try {
-		const result = await request('regenerate-two-factor-recovery-codes', 'POST', formValues(event.currentTarget));
-		event.currentTarget.reset();
+		const result = await request('regenerate-two-factor-recovery-codes', 'POST', formValues(form));
+		form.reset();
 		setTwoFactorState(true, result.recoveryCodes.length);
 		showMessage('twoFactorMessage', result.message, true);
 		showRecoveryCodes(result.recoveryCodes);
@@ -3798,15 +3900,25 @@ function renderDeletedUsers(deletedUsers) {
 async function loadBackups() {
 	try {
 		const result = await request('list-backups', 'GET');
-		renderBackups(result.backups || [], result.remote);
+		renderBackups(result.backups || [], result.remote, result.provider);
 	} catch (error) {
 		showMessage('backupMessage', error.message);
 	}
 }
 
-function renderBackups(backups, remote) {
+function renderBackups(backups, remote, provider) {
 	const body = byId('backupRows');
 	body.replaceChildren();
+	const manualBackupButton = byId('manualBackupButton');
+	const localBackupNote = byId('localBackupNote');
+	const remoteBackupNote = byId('remoteBackupNote');
+	const providerName = byId('remoteBackupProviderName');
+	const providerLink = byId('backupProviderLink');
+	if (manualBackupButton) manualBackupButton.hidden = Boolean(remote);
+	if (localBackupNote) localBackupNote.hidden = Boolean(remote);
+	if (remoteBackupNote) remoteBackupNote.hidden = !remote;
+	if (providerName) providerName.textContent = provider === 'supabase' ? 'Supabase' : 'your remote database provider';
+	if (providerLink) providerLink.hidden = provider !== 'supabase';
 	if (remote) {
 		const row = document.createElement('tr');
 		const cell = document.createElement('td');
@@ -3834,10 +3946,10 @@ function renderBackups(backups, remote) {
 		sizeCell.dataset.label = 'Size';
 		sizeCell.textContent = b.sizeBytes > 1024 ? `${Math.round(b.sizeBytes / 1024)} KB` : `${b.sizeBytes} B`;
 		const actionCell = document.createElement('td');
-		actionCell.dataset.label = 'Restore config';
+		actionCell.dataset.label = 'Restore pepper key';
 		const btn = document.createElement('button');
 		btn.type = 'button'; btn.className = 'review-button';
-		btn.textContent = 'Restore config';
+		btn.textContent = 'Restore pepper';
 		btn.addEventListener('click', () => restoreConfig(b.filename, btn));
 		actionCell.append(btn);
 		row.append(dateCell, fileCell, sizeCell, actionCell);
@@ -3863,7 +3975,7 @@ byId('manualBackupButton')?.addEventListener('click', async () => {
 });
 
 async function restoreConfig(filename, btn) {
-	if (!confirm(`Restore configuration (pepper key) from backup "${filename}"?\n\nThis changes the encryption configuration only — NO user data will be changed. You must restart the server after restoring.`)) return;
+	if (!confirm(`Restore the security pepper from backup "${filename}"?\n\nThis changes security configuration only — NO user data will be changed. You must restart the server after restoring.`)) return;
 	btn.disabled = true;
 	btn.textContent = 'Restoring…';
 	showMessage('backupMessage', '');
@@ -3874,7 +3986,7 @@ async function restoreConfig(filename, btn) {
 		showMessage('backupMessage', error.message);
 	} finally {
 		btn.disabled = false;
-		btn.textContent = 'Restore config';
+		btn.textContent = 'Restore pepper';
 	}
 }
 
